@@ -1,0 +1,33 @@
+# Quantum computing frameworks
+qiskit
+qiskit-aer
+qiskit-ibm-runtime
+pennylane
+# cirq
+# pytket
+
+# Scientific computing
+numpy
+scipy
+pandas
+sympy
+
+# Machine learning
+scikit-learn
+
+# Graph and circuit analysis
+networkx
+rustworkx
+
+# Visualization
+matplotlib
+seaborn
+pylatexenc
+
+# Experiment utilities
+tqdm
+
+# Notebook environment
+jupyterlab
+notebook
+ipykernel

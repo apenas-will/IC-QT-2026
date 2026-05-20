@@ -151,3 +151,96 @@ Example:
 ```bash
 conda env export > environment.yml
 ```
+## 9. Trojan Dataset Generation
+
+A production-ready generator is available at:
+
+`python scripts/trojan_dataset_builder.py`
+
+It expands the previous notebook logic to process circuits recursively from `input_circuits/`, including both `.qasm` and `.real` files.
+
+### What the script does
+
+1. Discovers all candidate circuit files recursively.
+2. Deduplicates `.qasm` files using normalized text hashing.
+3. Loads circuits and filters eligibility by thresholds.
+4. Exports golden and infected circuits in QASM format.
+5. Writes CSV outputs for metadata, sensitivity, and full inventory traceability.
+
+### Default eligibility policy
+
+The default filtering policy is:
+
+- `num_qubits <= 32`
+- `depth <= 2000`
+
+These values can be changed via CLI flags.
+
+### Output structure
+
+By default, results are saved to:
+
+`output/dataset_all_trojan/full/`
+
+with:
+
+- `golden/`
+- `infected/`
+- `metadata.csv`
+- `sensitivity.csv`
+- `inventory.csv`
+- `runtime_errors.csv`
+
+### Example command
+
+```bash
+python scripts/trojan_dataset_builder.py \
+  --input-dir input_circuits \
+  --output-dir output/dataset_all_trojan \
+  --split-name full \
+  --n-infected-per-circuit 10 \
+  --n-repetitions 15 \
+  --shots 512 \
+  --seed 42
+```
+
+### Useful debug run
+
+`--max-circuits` limits the number of eligible circuits included in the dataset, so invalid or over-threshold inputs do not consume the limit.
+
+```bash
+python scripts/trojan_dataset_builder.py \
+  --max-circuits 5 \
+  --n-infected-per-circuit 1 \
+  --n-repetitions 1 \
+  --shots 64 \
+  --output-dir output/dataset_all_trojan_smoke
+```
+
+### Runtime error handling
+
+If a circuit causes runtime failures (for example memory-related failures), the builder skips that full circuit, records the failure stage, and continues with the next circuit:
+
+```bash
+python scripts/trojan_dataset_builder.py \
+  --input-dir input_circuits \
+  --output-dir output/dataset_all_trojan \
+  --split-name full
+```
+
+Skipped failures are written to `runtime_errors.csv` in the split output folder. The legacy `--ignore-runtime-errors` flag is still accepted, but runtime errors are skipped by circuit regardless of the flag.
+
+The default insertion modes are `normal,empty,controlled`. The `controlled` mode inserts one of `CX`, `CY`, `CZ`, `CH`, or `CT`, and records the target in `qubit` plus the control in `control_qubit`.
+
+### Key metadata additions
+
+Both `metadata.csv` and `sensitivity.csv` preserve the original columns and append additional fields describing circuit nature, including:
+
+- source path and filename
+- source dataset and topology
+- inferred family/subfamily
+- transpiled-variant flag
+- deduplication hash
+- threshold eligibility/exclusion status
+
+`inventory.csv` includes one row per discovered input file (including skipped and dropped duplicates).

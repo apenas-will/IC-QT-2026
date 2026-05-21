@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from qiskit import QuantumCircuit, qasm2
+from qiskit import QuantumCircuit, qasm2, transpile
 from qiskit_aer import AerSimulator
 from qiskit.circuit import CircuitInstruction
 from qiskit.circuit.library import HGate, IGate, RZZGate, SwapGate, SXGate, TGate, XGate, YGate, ZGate
@@ -321,8 +321,8 @@ class Evaluator:
         if circ1.num_qubits != circ2.num_qubits:
             raise ValueError("Both circuits must have the same number of qubits.")
 
-        c1 = self._prepare_for_measurement(circ1)
-        c2 = self._prepare_for_measurement(circ2)
+        c1 = make_backend_compatible(self._prepare_for_measurement(circ1), self.backend)
+        c2 = make_backend_compatible(self._prepare_for_measurement(circ2), self.backend)
 
         counts1 = self.backend.run(c1, shots=shots).result().get_counts()
         counts2 = self.backend.run(c2, shots=shots).result().get_counts()
@@ -688,6 +688,13 @@ def normalize_loaded_circuit(circuit: QuantumCircuit) -> QuantumCircuit:
     return normalized
 
 
+def make_backend_compatible(circuit: QuantumCircuit, backend: AerSimulator | None = None) -> QuantumCircuit:
+    """Return a version decomposed/transpiled for Aer execution and QASM export."""
+    if backend is not None:
+        return transpile(circuit, backend=backend, optimization_level=0)
+    return normalize_loaded_circuit(circuit)
+
+
 def write_csv(rows: list[dict[str, Any]], path: Path, columns: list[str]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as file_obj:
@@ -940,7 +947,21 @@ def generate_trojan_and_sensitivity_dataset(
         circuit_failed = False
 
         try:
-            qasm2.dump(base_circuit, str(golden_path))
+            base_export_circuit = make_backend_compatible(base_circuit, getattr(evaluator, "backend", None))
+        except Exception as exc:  # noqa: BLE001
+            append_runtime_error(
+                runtime_error_rows,
+                stage="golden_transpile",
+                base_circuit_id=base_circuit_id,
+                pair_id=base_name,
+                source_file_path=prepared.source_path,
+                exc=exc,
+            )
+            cleanup_partial_outputs(circuit_output_paths)
+            continue
+
+        try:
+            qasm2.dump(base_export_circuit, str(golden_path))
         except Exception as exc:  # noqa: BLE001
             append_runtime_error(
                 runtime_error_rows,
@@ -1014,7 +1035,25 @@ def generate_trojan_and_sensitivity_dataset(
                 break
 
             try:
-                qasm2.dump(infected_circuit, str(infected_path))
+                infected_export_circuit = make_backend_compatible(
+                    infected_circuit,
+                    getattr(evaluator, "backend", None),
+                )
+            except Exception as exc:  # noqa: BLE001
+                append_runtime_error(
+                    runtime_error_rows,
+                    stage="infected_transpile",
+                    base_circuit_id=base_circuit_id,
+                    pair_id=base_name,
+                    sample_id=infected_name,
+                    source_file_path=prepared.source_path,
+                    exc=exc,
+                )
+                circuit_failed = True
+                break
+
+            try:
+                qasm2.dump(infected_export_circuit, str(infected_path))
             except Exception as exc:  # noqa: BLE001
                 append_runtime_error(
                     runtime_error_rows,
@@ -1029,8 +1068,8 @@ def generate_trojan_and_sensitivity_dataset(
                 break
 
             try:
-                depth_after = int(infected_circuit.depth() or 0)
-                size_after = int(infected_circuit.size())
+                depth_after = int(infected_export_circuit.depth() or 0)
+                size_after = int(infected_export_circuit.size())
                 delta_depth = depth_after - prepared.depth
                 delta_size = size_after - prepared.size
 
@@ -1040,7 +1079,11 @@ def generate_trojan_and_sensitivity_dataset(
 
                 for repetition in range(n_repetitions):
                     try:
-                        metrics = evaluator.evaluate_circuits(base_circuit, infected_circuit, shots=shots)
+                        metrics = evaluator.evaluate_circuits(
+                            base_export_circuit,
+                            infected_export_circuit,
+                            shots=shots,
+                        )
                     except Exception as exc:  # noqa: BLE001
                         append_runtime_error(
                             runtime_error_rows,

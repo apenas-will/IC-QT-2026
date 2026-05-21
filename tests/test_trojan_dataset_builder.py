@@ -147,7 +147,16 @@ def import_builder_with_dependency_stubs(monkeypatch):
         def control(self, num_ctrl_qubits):
             return types.SimpleNamespace(name=f"c{self.name}", num_ctrl_qubits=num_ctrl_qubits)
 
-    for gate_name in ("HGate", "IGate", "RZZGate", "SXGate", "TGate", "XGate", "YGate", "ZGate"):
+        def inverse(self):
+            return types.SimpleNamespace(
+                name=f"{self.name}dg",
+                control=lambda num_ctrl_qubits: types.SimpleNamespace(
+                    name=f"c{self.name}dg",
+                    num_ctrl_qubits=num_ctrl_qubits,
+                ),
+            )
+
+    for gate_name in ("HGate", "IGate", "RZZGate", "SwapGate", "SXGate", "TGate", "XGate", "YGate", "ZGate"):
         setattr(library_module, gate_name, type(gate_name, (FakeGate,), {}))
     monkeypatch.setitem(sys.modules, "qiskit.circuit.library", library_module)
 
@@ -287,10 +296,10 @@ def test_build_inventory_prints_and_skips_invalid_circuit(tmp_path, monkeypatch,
     assert "Skipping invalid circuit QASMBench/small/invalid_gate.qasm: ValueError: bad gate" in captured.out
 
 
-def test_revlib_loader_rejects_unsupported_gate_family(tmp_path, monkeypatch):
+def test_revlib_loader_expands_builtin_peres_gate(tmp_path, monkeypatch):
     builder = import_builder_with_dependency_stubs(monkeypatch)
     monkeypatch.setattr(builder, "QuantumCircuit", DummyQuantumCircuit)
-    real_path = tmp_path / "unsupported.real"
+    real_path = tmp_path / "peres.real"
     real_path.write_text(
         "\n".join(
             [
@@ -304,12 +313,110 @@ def test_revlib_loader_rejects_unsupported_gate_family(tmp_path, monkeypatch):
         encoding="utf-8",
     )
 
-    try:
-        builder.load_revlib_circuit(real_path)
-    except ValueError as exc:
-        assert "Unsupported RevLib gate 'p' at line 4: p a b c" in str(exc)
-    else:
-        raise AssertionError("Unsupported RevLib gate was not rejected")
+    circuit = builder.load_revlib_circuit(real_path)
+
+    assert circuit.operations == [("mcx", (0, 1), 2), ("cx", 0, 1)]
+
+
+def test_revlib_loader_expands_defined_macro_only_when_called(tmp_path, monkeypatch):
+    builder = import_builder_with_dependency_stubs(monkeypatch)
+    monkeypatch.setattr(builder, "QuantumCircuit", DummyQuantumCircuit)
+    real_path = tmp_path / "macro_peres.real"
+    real_path.write_text(
+        "\n".join(
+            [
+                ".numvars 3",
+                ".variables x y z",
+                ".define p a b c",
+                "t a b c",
+                "t a b",
+                ".enddefine",
+                ".begin",
+                "p x y z",
+                ".end",
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    circuit = builder.load_revlib_circuit(real_path)
+
+    assert circuit.operations == [("mcx", (0, 1), 2), ("cx", 0, 1)]
+
+
+def test_revlib_loader_expands_inverse_peres_macro(tmp_path, monkeypatch):
+    builder = import_builder_with_dependency_stubs(monkeypatch)
+    monkeypatch.setattr(builder, "QuantumCircuit", DummyQuantumCircuit)
+    real_path = tmp_path / "macro_inverse_peres.real"
+    real_path.write_text(
+        "\n".join(
+            [
+                ".numvars 3",
+                ".variables x y z",
+                ".define pi a b c",
+                "t a b",
+                "t a b c",
+                ".enddefine",
+                ".begin",
+                "pi x y z",
+                ".end",
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    circuit = builder.load_revlib_circuit(real_path)
+
+    assert circuit.operations == [("cx", 0, 1), ("mcx", (0, 1), 2)]
+
+
+def test_revlib_loader_supports_v_and_v_dagger(tmp_path, monkeypatch):
+    builder = import_builder_with_dependency_stubs(monkeypatch)
+    monkeypatch.setattr(builder, "QuantumCircuit", DummyQuantumCircuit)
+    real_path = tmp_path / "v_gates.real"
+    real_path.write_text(
+        "\n".join(
+            [
+                ".numvars 2",
+                ".variables a b",
+                ".begin",
+                "v a b",
+                "v+ b a",
+                ".end",
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    circuit = builder.load_revlib_circuit(real_path)
+
+    assert [inst.operation.name for inst in circuit.data] == ["csx", "csxdg"]
+    assert [[qubit._index for qubit in inst.qubits] for inst in circuit.data] == [[0, 1], [1, 0]]
+
+
+def test_revlib_loader_supports_fredkin_family(tmp_path, monkeypatch):
+    builder = import_builder_with_dependency_stubs(monkeypatch)
+    monkeypatch.setattr(builder, "QuantumCircuit", DummyQuantumCircuit)
+    real_path = tmp_path / "fredkin.real"
+    real_path.write_text(
+        "\n".join(
+            [
+                ".numvars 4",
+                ".variables a b c d",
+                ".begin",
+                "f2 a b",
+                "f3 a b c",
+                "f4 a b c d",
+                ".end",
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    circuit = builder.load_revlib_circuit(real_path)
+
+    assert [inst.operation.name for inst in circuit.data] == ["swap", "cswap", "cswap"]
+    assert [inst.operation.num_ctrl_qubits for inst in circuit.data[1:]] == [1, 2]
 
 
 def test_revlib_loader_accepts_generic_t_gate(tmp_path, monkeypatch):

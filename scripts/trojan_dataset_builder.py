@@ -25,7 +25,7 @@ import numpy as np
 from qiskit import QuantumCircuit, qasm2
 from qiskit_aer import AerSimulator
 from qiskit.circuit import CircuitInstruction
-from qiskit.circuit.library import HGate, IGate, RZZGate, SXGate, TGate, XGate, YGate, ZGate
+from qiskit.circuit.library import HGate, IGate, RZZGate, SwapGate, SXGate, TGate, XGate, YGate, ZGate
 from qiskit.converters import circuit_to_dag
 
 
@@ -405,64 +405,245 @@ def infer_circuit_nature(path: Path, input_root: Path) -> dict[str, Any]:
     }
 
 
+def _revlib_qubits(
+    names: list[str],
+    var_map: dict[str, int],
+    line_no: int,
+    line: str,
+) -> list[int]:
+    try:
+        return [var_map[name] for name in names]
+    except KeyError as exc:
+        raise ValueError(f"Unknown RevLib variable {exc.args[0]!r} at line {line_no}: {line}") from exc
+
+
+def _validate_revlib_arity(gate_type: str, qubits: list[int], line_no: int, line: str) -> None:
+    if gate_type == "t":
+        return
+    expected_arity = int(gate_type[1:])
+    if expected_arity != len(qubits):
+        raise ValueError(
+            f"Invalid RevLib gate arity at line {line_no}: "
+            f"{gate_type} expects {expected_arity}, got {len(qubits)}: {line}"
+        )
+
+
+def _append_revlib_instruction(circuit: QuantumCircuit, operation: Any, qubits: list[int]) -> None:
+    qargs = [circuit.qubits[qubit] for qubit in qubits]
+    if hasattr(circuit, "append"):
+        circuit.append(operation, qargs)
+        return
+    circuit.data.append(
+        CircuitInstruction(
+            operation=operation,
+            qubits=tuple(qargs),
+            clbits=(),
+        )
+    )
+
+
+def _apply_revlib_toffoli_gate(
+    circuit: QuantumCircuit,
+    gate_type: str,
+    qubits: list[int],
+    line_no: int = 0,
+    line: str = "",
+) -> None:
+    _validate_revlib_arity(gate_type, qubits, line_no, line)
+    if len(qubits) == 1:
+        circuit.x(qubits[0])
+    elif len(qubits) == 2:
+        control, target = qubits
+        circuit.cx(control, target)
+    else:
+        *controls, target = qubits
+        circuit.mcx(controls, target)
+
+
+def _apply_revlib_fredkin_gate(
+    circuit: QuantumCircuit,
+    gate_type: str,
+    qubits: list[int],
+    line_no: int,
+    line: str,
+) -> None:
+    _validate_revlib_arity(gate_type, qubits, line_no, line)
+    if len(qubits) < 2:
+        raise ValueError(f"Invalid RevLib Fredkin arity at line {line_no}: {line}")
+    if len(qubits) == 2:
+        left, right = qubits
+        if hasattr(circuit, "swap"):
+            circuit.swap(left, right)
+        else:
+            _append_revlib_instruction(circuit, SwapGate(), qubits)
+    elif len(qubits) == 3 and hasattr(circuit, "cswap"):
+        control, left, right = qubits
+        circuit.cswap(control, left, right)
+    else:
+        *controls, left, right = qubits
+        _append_revlib_instruction(circuit, SwapGate().control(len(controls)), [*controls, left, right])
+
+
+def _apply_revlib_builtin_gate(
+    circuit: QuantumCircuit,
+    gate_type: str,
+    qubits: list[int],
+    line_no: int,
+    line: str,
+) -> None:
+    if gate_type == "p":
+        if len(qubits) != 3:
+            raise ValueError(f"Invalid RevLib Peres arity at line {line_no}: {line}")
+        _apply_revlib_toffoli_gate(circuit, "t3", qubits, line_no, line)
+        _apply_revlib_toffoli_gate(circuit, "t2", qubits[:2], line_no, line)
+    elif gate_type == "pi":
+        if len(qubits) != 3:
+            raise ValueError(f"Invalid RevLib inverse Peres arity at line {line_no}: {line}")
+        _apply_revlib_toffoli_gate(circuit, "t2", qubits[:2], line_no, line)
+        _apply_revlib_toffoli_gate(circuit, "t3", qubits, line_no, line)
+    elif gate_type == "v":
+        if len(qubits) != 2:
+            raise ValueError(f"Invalid RevLib v arity at line {line_no}: {line}")
+        _append_revlib_instruction(circuit, SXGate().control(1), qubits)
+    elif gate_type == "v+":
+        if len(qubits) != 2:
+            raise ValueError(f"Invalid RevLib v+ arity at line {line_no}: {line}")
+        _append_revlib_instruction(circuit, SXGate().inverse().control(1), qubits)
+    elif gate_type == "t" or re.fullmatch(r"t\d+", gate_type):
+        _apply_revlib_toffoli_gate(circuit, gate_type, qubits, line_no, line)
+    elif re.fullmatch(r"f\d+", gate_type):
+        _apply_revlib_fredkin_gate(circuit, gate_type, qubits, line_no, line)
+    else:
+        raise ValueError(f"Unsupported RevLib gate {gate_type!r} at line {line_no}: {line}")
+
+
+def _apply_revlib_gate(
+    circuit: QuantumCircuit,
+    gate_type: str,
+    qubit_names: list[str],
+    var_map: dict[str, int],
+    macros: dict[str, tuple[list[str], list[str]]],
+    line_no: int,
+    line: str,
+    macro_stack: tuple[str, ...] = (),
+) -> None:
+    if gate_type in macros:
+        if gate_type in macro_stack:
+            raise ValueError(f"Recursive RevLib macro {gate_type!r} at line {line_no}: {line}")
+        parameters, body = macros[gate_type]
+        if len(parameters) != len(qubit_names):
+            raise ValueError(
+                f"Invalid RevLib macro arity at line {line_no}: "
+                f"{gate_type} expects {len(parameters)}, got {len(qubit_names)}: {line}"
+            )
+        replacements = dict(zip(parameters, qubit_names, strict=True))
+        for body_line in body:
+            body_parts = body_line.split()
+            expanded_names = [replacements.get(name, name) for name in body_parts[1:]]
+            _apply_revlib_gate(
+                circuit,
+                body_parts[0],
+                expanded_names,
+                var_map,
+                macros,
+                line_no,
+                line,
+                (*macro_stack, gate_type),
+            )
+        return
+
+    qubits = _revlib_qubits(qubit_names, var_map, line_no, line)
+    _apply_revlib_builtin_gate(circuit, gate_type, qubits, line_no, line)
+
+
+def _parse_revlib_macros(lines: list[str]) -> dict[str, tuple[list[str], list[str]]]:
+    macros: dict[str, tuple[list[str], list[str]]] = {}
+    current_name = ""
+    current_params: list[str] = []
+    current_body: list[str] = []
+
+    for raw_line in lines:
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith(".define"):
+            parts = line.split()
+            if len(parts) < 2:
+                continue
+            current_name = parts[1]
+            current_params = parts[2:]
+            current_body = []
+            continue
+        if line.startswith(".enddefine"):
+            if current_name:
+                macros[current_name] = (current_params, current_body)
+            current_name = ""
+            current_params = []
+            current_body = []
+            continue
+        if current_name and not line.startswith("."):
+            current_body.append(line)
+
+    return macros
+
+
 def load_revlib_circuit(filepath: Path) -> QuantumCircuit:
     """Load a RevLib .real file into a QuantumCircuit.
 
-    Only Toffoli-family gates are supported. Other RevLib gate families are
-    rejected so the caller can skip the invalid circuit instead of exporting a
-    partial, silently corrupted conversion.
+    Supports MCT, controlled-V, Peres, inverse Peres, and Fredkin-family
+    RevLib gates. Macro bodies are expanded only when called from the circuit
+    body, avoiding accidental execution of formal parameters from .define.
     """
     with filepath.open("r", encoding="utf-8", errors="ignore") as file_obj:
         lines = file_obj.readlines()
 
+    macros = _parse_revlib_macros(lines)
     var_map: dict[str, int] = {}
     circuit: QuantumCircuit | None = None
+    in_begin = False
+    in_define = False
 
     for line_no, raw_line in enumerate(lines, start=1):
         line = raw_line.strip()
-        if not line or line.startswith("#") or line.startswith("."):
-            if line.startswith(".numvars"):
-                n_qubits = int(line.split()[1])
-                circuit = QuantumCircuit(n_qubits)
-            elif line.startswith(".variables"):
-                variables = line.split()[1:]
-                var_map = {name: idx for idx, name in enumerate(variables)}
+        if not line or line.startswith("#"):
             continue
+        if line.startswith(".define"):
+            in_define = True
+            continue
+        if line.startswith(".enddefine"):
+            in_define = False
+            continue
+        if in_define:
+            continue
+        if line.startswith(".numvars"):
+            n_qubits = int(line.split()[1])
+            circuit = QuantumCircuit(n_qubits)
+            continue
+        if line.startswith(".variables"):
+            variables = line.split()[1:]
+            var_map = {name: idx for idx, name in enumerate(variables)}
+            continue
+        if line.startswith(".begin"):
+            in_begin = True
+            continue
+        if line.startswith(".end"):
+            in_begin = False
+            continue
+        if line.startswith(".") or not in_begin:
+            continue
+        if circuit is None:
+            raise ValueError(f"Missing .numvars before gates in {filepath}")
 
         parts = line.split()
-        gate_type = parts[0]
-
-        if gate_type == "begin" or gate_type == "end":
-            continue
-
-        if gate_type == "t" or re.fullmatch(r"t\d+", gate_type):
-            if circuit is None:
-                raise ValueError(f"Missing .numvars before gates in {filepath}")
-            qubit_names = parts[1:]
-            try:
-                qubits = [var_map[name] for name in qubit_names]
-            except KeyError as exc:
-                raise ValueError(
-                    f"Unknown RevLib variable {exc.args[0]!r} at line {line_no}: {line}"
-                ) from exc
-
-            expected_arity = int(gate_type[1:]) if gate_type != "t" else len(qubits)
-            if expected_arity != len(qubits):
-                raise ValueError(
-                    f"Invalid RevLib gate arity at line {line_no}: "
-                    f"{gate_type} expects {expected_arity}, got {len(qubits)}"
-                )
-
-            if len(qubits) == 1:
-                circuit.x(qubits[0])
-            elif len(qubits) == 2:
-                control, target = qubits
-                circuit.cx(control, target)
-            else:
-                *controls, target = qubits
-                circuit.mcx(controls, target)
-        else:
-            raise ValueError(f"Unsupported RevLib gate {gate_type!r} at line {line_no}: {line}")
+        _apply_revlib_gate(
+            circuit=circuit,
+            gate_type=parts[0],
+            qubit_names=parts[1:],
+            var_map=var_map,
+            macros=macros,
+            line_no=line_no,
+            line=line,
+        )
 
     if circuit is None:
         raise ValueError(f"Invalid RevLib file: {filepath}")

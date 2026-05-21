@@ -24,6 +24,9 @@ class DummyCircuit:
         copied.data = list(self.data)
         return copied
 
+    def measure_all(self):
+        self.measured = True
+
 
 class DummyQuantumCircuit(DummyCircuit):
     def __init__(self, num_qubits):
@@ -116,6 +119,7 @@ def import_builder_with_dependency_stubs(monkeypatch):
 
     qiskit_module = types.ModuleType("qiskit")
     qiskit_module.QuantumCircuit = object
+    qiskit_module.transpile = lambda circuit, **kwargs: circuit
     qiskit_module.qasm2 = types.SimpleNamespace(
         CustomInstruction=CustomInstruction,
         load=lambda path, **kwargs: None,
@@ -216,6 +220,25 @@ class FailingOnceEvaluator:
         if self.calls == 1:
             raise RuntimeError("sim failed")
         return {"tvd": 0.25, "bc": 0.75, "bd": 0.5}
+
+
+class BackendResult:
+    def get_counts(self):
+        return {"0": 1}
+
+
+class BackendJob:
+    def result(self):
+        return BackendResult()
+
+
+class RecordingBackend:
+    def __init__(self):
+        self.run_circuits = []
+
+    def run(self, circuit, shots):
+        self.run_circuits.append(circuit)
+        return BackendJob()
 
 
 def test_max_circuits_counts_eligible_circuits_not_attempted_files(tmp_path, monkeypatch):
@@ -626,3 +649,138 @@ def test_default_modes_include_controlled(monkeypatch):
     args = builder.build_argument_parser().parse_args([])
 
     assert args.modes == "normal,empty,controlled"
+
+
+def test_evaluator_transpiles_before_backend_run(monkeypatch):
+    builder = import_builder_with_dependency_stubs(monkeypatch)
+    backend = RecordingBackend()
+
+    def make_backend_compatible(circuit, backend_arg=None):
+        circuit.compatible = True
+        assert backend_arg is backend
+        return circuit
+
+    monkeypatch.setattr(builder, "make_backend_compatible", make_backend_compatible)
+
+    builder.Evaluator(backend=backend).evaluate_circuits(
+        DummyCircuit(num_qubits=1, depth=0),
+        DummyCircuit(num_qubits=1, depth=0),
+        shots=8,
+    )
+
+    assert len(backend.run_circuits) == 2
+    assert all(circuit.compatible for circuit in backend.run_circuits)
+
+
+def test_golden_transpile_error_skips_circuit(tmp_path, monkeypatch):
+    builder = import_builder_with_dependency_stubs(monkeypatch)
+    source_path = tmp_path / "source.qasm"
+
+    def fail_transpile(circuit, backend=None):
+        raise RuntimeError("cannot transpile")
+
+    monkeypatch.setattr(builder, "make_backend_compatible", fail_transpile)
+
+    metadata_rows, sensitivity_rows, runtime_errors = builder.generate_trojan_and_sensitivity_dataset(
+        prepared_circuits=[prepared_circuit(builder, source_path)],
+        injector=builder.Injector(),
+        evaluator=ConstantEvaluator(),
+        export_dir=tmp_path / "out",
+        split_name="full",
+        n_infected_per_circuit=1,
+        n_repetitions=1,
+        gates=["H"],
+        modes=["normal"],
+        shots=16,
+        seed=1,
+        ignore_runtime_errors=False,
+    )
+
+    assert metadata_rows == []
+    assert sensitivity_rows == []
+    assert runtime_errors[0]["stage"] == "golden_transpile"
+
+
+def test_infected_transpile_error_discards_partial_circuit_rows(tmp_path, monkeypatch):
+    builder = import_builder_with_dependency_stubs(monkeypatch)
+    source_path = tmp_path / "source.qasm"
+    calls = {"count": 0}
+
+    def fail_second_transpile(circuit, backend=None):
+        calls["count"] += 1
+        if calls["count"] == 2:
+            raise RuntimeError("bad infected")
+        return circuit
+
+    monkeypatch.setattr(builder, "make_backend_compatible", fail_second_transpile)
+
+    metadata_rows, sensitivity_rows, runtime_errors = builder.generate_trojan_and_sensitivity_dataset(
+        prepared_circuits=[prepared_circuit(builder, source_path)],
+        injector=builder.Injector(),
+        evaluator=ConstantEvaluator(),
+        export_dir=tmp_path / "out",
+        split_name="full",
+        n_infected_per_circuit=1,
+        n_repetitions=1,
+        gates=["H"],
+        modes=["normal"],
+        shots=16,
+        seed=1,
+        ignore_runtime_errors=False,
+    )
+
+    assert metadata_rows == []
+    assert sensitivity_rows == []
+    assert runtime_errors[0]["stage"] == "infected_transpile"
+
+
+def test_export_uses_compatible_circuit_but_metadata_preserves_inserted_gate(tmp_path, monkeypatch):
+    builder = import_builder_with_dependency_stubs(monkeypatch)
+    source_path = tmp_path / "source.qasm"
+    dumped_circuits = []
+
+    def make_backend_compatible(circuit, backend=None):
+        compatible = circuit.copy()
+        compatible.compatible_export = True
+        compatible._depth = 7
+        compatible._size = 9
+        return compatible
+
+    def dump(circuit, path):
+        dumped_circuits.append(circuit)
+
+    class ControlledInjector:
+        def insert(self, **kwargs):
+            return DummyCircuit(num_qubits=2, depth=2, size=2), {
+                "mode": "controlled",
+                "gate": "CH",
+                "qubit": 1,
+                "control_qubit": 0,
+                "position": 0,
+                "is_empty_insert": False,
+            }
+
+    monkeypatch.setattr(builder, "make_backend_compatible", make_backend_compatible)
+    monkeypatch.setattr(builder.qasm2, "dump", dump)
+
+    metadata_rows, sensitivity_rows, runtime_errors = builder.generate_trojan_and_sensitivity_dataset(
+        prepared_circuits=[prepared_circuit(builder, source_path)],
+        injector=ControlledInjector(),
+        evaluator=ConstantEvaluator(),
+        export_dir=tmp_path / "out",
+        split_name="full",
+        n_infected_per_circuit=1,
+        n_repetitions=1,
+        gates=["H"],
+        modes=["controlled"],
+        shots=16,
+        seed=1,
+        ignore_runtime_errors=False,
+    )
+
+    assert runtime_errors == []
+    assert all(circuit.compatible_export for circuit in dumped_circuits)
+    assert metadata_rows[1]["gate"] == "CH"
+    assert sensitivity_rows[0]["gate"] == "CH"
+    assert metadata_rows[1]["depth_after"] == 7
+    assert metadata_rows[1]["size_after"] == 9

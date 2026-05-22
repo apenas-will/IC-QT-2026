@@ -123,12 +123,18 @@ def import_builder_with_dependency_stubs(monkeypatch):
     qiskit_module.qasm2 = types.SimpleNamespace(
         CustomInstruction=CustomInstruction,
         load=lambda path, **kwargs: None,
+        loads=lambda text, **kwargs: None,
         dump=lambda circuit, path: None,
     )
     monkeypatch.setitem(sys.modules, "qiskit", qiskit_module)
 
     qiskit_aer_module = types.ModuleType("qiskit_aer")
-    qiskit_aer_module.AerSimulator = object
+
+    class AerSimulator:
+        def __init__(self, **kwargs):
+            self.kwargs = kwargs
+
+    qiskit_aer_module.AerSimulator = AerSimulator
     monkeypatch.setitem(sys.modules, "qiskit_aer", qiskit_aer_module)
 
     circuit_module = types.ModuleType("qiskit.circuit")
@@ -160,7 +166,23 @@ def import_builder_with_dependency_stubs(monkeypatch):
                 ),
             )
 
-    for gate_name in ("HGate", "IGate", "RZZGate", "SwapGate", "SXGate", "TGate", "XGate", "YGate", "ZGate"):
+    for gate_name in (
+        "CRYGate",
+        "CRZGate",
+        "CSwapGate",
+        "C3SXGate",
+        "HGate",
+        "IGate",
+        "PhaseGate",
+        "RZZGate",
+        "SwapGate",
+        "SXGate",
+        "SXdgGate",
+        "TGate",
+        "XGate",
+        "YGate",
+        "ZGate",
+    ):
         setattr(library_module, gate_name, type(gate_name, (FakeGate,), {}))
     monkeypatch.setitem(sys.modules, "qiskit.circuit.library", library_module)
 
@@ -464,7 +486,7 @@ def test_revlib_loader_accepts_generic_t_gate(tmp_path, monkeypatch):
     assert circuit.operations == [("mcx", (0, 1), 2)]
 
 
-def test_qasm_loader_registers_sx_and_rzz_custom_instructions(tmp_path, monkeypatch):
+def test_qasm_loader_registers_common_custom_instructions(tmp_path, monkeypatch):
     builder = import_builder_with_dependency_stubs(monkeypatch)
     qasm_path = tmp_path / "valid_builtin_extensions.qasm"
     qasm_path.write_text(
@@ -495,7 +517,75 @@ def test_qasm_loader_registers_sx_and_rzz_custom_instructions(tmp_path, monkeypa
     assert [(item.name, item.num_params, item.num_qubits, item.builtin) for item in custom_instructions] == [
         ("sx", 0, 1, True),
         ("rzz", 1, 2, True),
+        ("swap", 0, 2, True),
+        ("p", 1, 1, True),
+        ("sxdg", 0, 1, True),
+        ("cry", 1, 2, True),
+        ("crz", 1, 2, True),
+        ("cswap", 0, 3, True),
+        ("c3sx", 0, 4, True),
     ]
+
+
+def test_qasm_loader_preprocesses_duplicate_mcu1_definitions(tmp_path, monkeypatch):
+    builder = import_builder_with_dependency_stubs(monkeypatch)
+    qasm_path = tmp_path / "duplicate_mcu1.qasm"
+    qasm_path.write_text(
+        "\n".join(
+            [
+                "OPENQASM 2.0;",
+                'include "qelib1.inc";',
+                "gate mcu1(theta) a,b,c { cx a,c; }",
+                "gate mcu1(theta) a,b { cx a,b; }",
+                "gate wrapper a,b { mcu1(pi) a,b; }",
+                "qreg q[3];",
+                "mcu1(pi) q[0],q[1],q[2];",
+                "mcu1(pi) q[0],q[1];",
+            ]
+        ),
+        encoding="utf-8",
+    )
+    observed = {}
+
+    def loads(text, **kwargs):
+        observed["text"] = text
+        return DummyDecomposableCircuit([("cx",)])
+
+    monkeypatch.setattr(builder.qasm2, "loads", loads)
+
+    circuit = builder.load_circuit(qasm_path)
+
+    assert circuit is not None
+    assert "gate mcu1(theta) a,b,c" in observed["text"]
+    assert "gate mcu1__2(theta) a,b" in observed["text"]
+    assert "wrapper a,b { mcu1__2(pi) a,b; }" in observed["text"]
+    assert "mcu1(pi) q[0],q[1],q[2];" in observed["text"]
+    assert "mcu1__2(pi) q[0],q[1];" in observed["text"]
+
+
+def test_qasm_conditionals_are_classified_as_unsupported(tmp_path, monkeypatch):
+    builder = import_builder_with_dependency_stubs(monkeypatch)
+    input_dir = tmp_path / "input_circuits"
+    files = write_candidates(input_dir, ["QASMBench/small/conditional.qasm"])
+    files[0].write_text(
+        "\n".join(
+            [
+                "OPENQASM 2.0;",
+                'include "qelib1.inc";',
+                "qreg q[1];",
+                "creg c[1];",
+                "if(c==0) x q[0];",
+            ]
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(builder, "discover_circuit_files", lambda _: files)
+
+    prepared, rows = builder.build_inventory(input_dir, max_qubits=8, max_depth=100, max_circuits=None)
+
+    assert prepared == []
+    assert rows[0]["load_status"] == "unsupported"
+    assert rows[0]["exclusion_reason"].startswith("unsupported:QASM conditionals")
 
 
 def test_qasm_loader_decomposes_custom_macros_before_return(tmp_path, monkeypatch):
@@ -670,6 +760,31 @@ def test_evaluator_transpiles_before_backend_run(monkeypatch):
 
     assert len(backend.run_circuits) == 2
     assert all(circuit.compatible for circuit in backend.run_circuits)
+
+
+def test_create_aer_simulator_uses_gpu_by_default(monkeypatch):
+    builder = import_builder_with_dependency_stubs(monkeypatch)
+
+    backend = builder.create_aer_simulator()
+
+    assert backend.kwargs == {"method": "statevector", "device": "GPU"}
+
+
+def test_create_aer_simulator_falls_back_to_cpu(monkeypatch, capsys):
+    builder = import_builder_with_dependency_stubs(monkeypatch)
+
+    class FailingGpuAerSimulator:
+        def __init__(self, **kwargs):
+            if kwargs.get("device") == "GPU":
+                raise RuntimeError("no cuda")
+            self.kwargs = kwargs
+
+    monkeypatch.setattr(builder, "AerSimulator", FailingGpuAerSimulator)
+
+    backend = builder.create_aer_simulator()
+
+    assert backend.kwargs == {"method": "statevector", "device": "CPU"}
+    assert "falling back to CPU" in capsys.readouterr().out
 
 
 def test_golden_transpile_error_skips_circuit(tmp_path, monkeypatch):

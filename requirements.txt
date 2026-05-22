@@ -1,6 +1,7 @@
 # Quantum computing frameworks
 qiskit
 qiskit-aer
+qiskit-aer-gpu
 qiskit-ibm-runtime
 pennylane
 # cirq

@@ -17,6 +17,7 @@ import hashlib
 import math
 import random
 import re
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -25,17 +26,61 @@ import numpy as np
 from qiskit import QuantumCircuit, qasm2, transpile
 from qiskit_aer import AerSimulator
 from qiskit.circuit import CircuitInstruction
+import qiskit.circuit.library as qiskit_library
 from qiskit.circuit.library import HGate, IGate, RZZGate, SwapGate, SXGate, TGate, XGate, YGate, ZGate
 from qiskit.converters import circuit_to_dag
 
+try:
+    from qiskit import qasm3
+except Exception:  # noqa: BLE001
+    qasm3 = None
+
+CRYGate = getattr(qiskit_library, "CRYGate", None)
+CRZGate = getattr(qiskit_library, "CRZGate", None)
+CSwapGate = getattr(qiskit_library, "CSwapGate", None)
+PhaseGate = getattr(qiskit_library, "PhaseGate", None)
+SXdgGate = getattr(qiskit_library, "SXdgGate", None)
+C3SXGate = getattr(qiskit_library, "C3SXGate", None)
+
 
 SUPPORTED_EXTENSIONS = {".qasm", ".real"}
-QASM2_CUSTOM_INSTRUCTIONS = (
-    qasm2.CustomInstruction("sx", 0, 1, SXGate, builtin=True),
-    qasm2.CustomInstruction("rzz", 1, 2, RZZGate, builtin=True),
-)
 MAX_DECOMPOSITION_PASSES = 10
 CONTROLLED_GATES = ["CX", "CY", "CZ", "CH", "CT"]
+CONDITIONAL_QASM_RE = re.compile(r"^\s*if\s*\(", re.IGNORECASE | re.MULTILINE)
+GATE_DEFINITION_RE = re.compile(
+    r"(?m)^(\s*gate\s+)([A-Za-z_][\w]*)(\s*(?:\([^)]*\))?\s+)([^{}]+?)(\s*\{)"
+)
+
+
+def _qasm2_instruction(name: str, num_params: int, num_qubits: int, constructor: Any) -> Any | None:
+    if constructor is None:
+        return None
+    return qasm2.CustomInstruction(name, num_params, num_qubits, constructor, builtin=True)
+
+
+def build_qasm2_custom_instructions() -> tuple[Any, ...]:
+    candidates = [
+        ("sx", 0, 1, SXGate),
+        ("rzz", 1, 2, RZZGate),
+        ("swap", 0, 2, SwapGate),
+        ("p", 1, 1, PhaseGate),
+        ("sxdg", 0, 1, SXdgGate),
+        ("cry", 1, 2, CRYGate),
+        ("crz", 1, 2, CRZGate),
+        ("cswap", 0, 3, CSwapGate),
+        ("c3sx", 0, 4, C3SXGate),
+    ]
+    return tuple(
+        instruction
+        for instruction in (
+            _qasm2_instruction(name, params, qubits, constructor)
+            for name, params, qubits, constructor in candidates
+        )
+        if instruction is not None
+    )
+
+
+QASM2_CUSTOM_INSTRUCTIONS = build_qasm2_custom_instructions()
 OLD_METADATA_COLUMNS = [
     "sample_id",
     "base_circuit_id",
@@ -148,6 +193,10 @@ class PreparedCircuit:
     num_clbits: int
     depth: int
     size: int
+
+
+class UnsupportedCircuitError(ValueError):
+    """Raised when a circuit uses features outside this static dataset flow."""
 
 
 class Injector:
@@ -286,7 +335,7 @@ class Evaluator:
     """Circuit evaluator using sparse probability metrics from sampled counts."""
 
     def __init__(self, backend: AerSimulator | None = None):
-        self.backend = backend if backend is not None else AerSimulator()
+        self.backend = backend if backend is not None else create_aer_simulator()
 
     @staticmethod
     def _prepare_for_measurement(circuit: QuantumCircuit) -> QuantumCircuit:
@@ -352,6 +401,22 @@ def normalize_qasm_text(text: str) -> str:
 def hash_qasm_normalized(text: str) -> str:
     normalized = normalize_qasm_text(text)
     return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
+
+
+def create_aer_simulator(
+    device: str = "GPU",
+    method: str = "statevector",
+    gpu_fallback_to_cpu: bool = True,
+) -> AerSimulator:
+    """Create the Aer backend, preferring GPU but keeping CPU fallback available."""
+    requested_device = device.upper()
+    try:
+        return AerSimulator(method=method, device=requested_device)
+    except Exception as exc:  # noqa: BLE001
+        if requested_device != "GPU" or not gpu_fallback_to_cpu:
+            raise
+        print(f"GPU AerSimulator unavailable ({type(exc).__name__}: {exc}); falling back to CPU.")
+        return AerSimulator(method=method, device="CPU")
 
 
 def discover_circuit_files(input_dir: Path) -> list[Path]:
@@ -651,13 +716,115 @@ def load_revlib_circuit(filepath: Path) -> QuantumCircuit:
     return circuit
 
 
+def has_unsupported_conditionals(circuit: QuantumCircuit) -> bool:
+    for instruction in getattr(circuit, "data", []):
+        operation = getattr(instruction, "operation", None)
+        if getattr(operation, "condition", None) is not None:
+            return True
+        if getattr(operation, "condition_expr", None) is not None:
+            return True
+        if getattr(operation, "blocks", None):
+            return True
+    return False
+
+
+def _count_qasm_arguments(arguments: str) -> int:
+    cleaned = arguments.strip()
+    if not cleaned:
+        return 0
+    return len([part for part in cleaned.split(",") if part.strip()])
+
+
+def _rename_duplicate_gate_definitions(text: str) -> str:
+    seen: dict[str, int] = {}
+    duplicate_renames: dict[str, dict[int, str]] = {}
+
+    def rename_definition(match: re.Match[str]) -> str:
+        prefix, name, params, qargs, suffix = match.groups()
+        arity = _count_qasm_arguments(qargs)
+        count = seen.get(name, 0)
+        seen[name] = count + 1
+        if count == 0:
+            return match.group(0)
+        renamed = f"{name}__{arity}"
+        duplicate_renames.setdefault(name, {})[arity] = renamed
+        return f"{prefix}{renamed}{params}{qargs}{suffix}"
+
+    renamed_text = GATE_DEFINITION_RE.sub(rename_definition, text)
+    if not duplicate_renames:
+        return renamed_text
+
+    for original_name, arity_map in duplicate_renames.items():
+        call_re = re.compile(
+            rf"(?<!gate )\b{re.escape(original_name)}(\s*(?:\([^;{{}}]*\))?\s+)([^;{{}}]+)(;)"
+        )
+
+        def rename_call(match: re.Match[str]) -> str:
+            arity = _count_qasm_arguments(match.group(2))
+            replacement = arity_map.get(arity)
+            if replacement is None:
+                return match.group(0)
+            return f"{replacement}{match.group(1)}{match.group(2)}{match.group(3)}"
+
+        renamed_text = call_re.sub(rename_call, renamed_text)
+
+    return renamed_text
+
+
+def preprocess_qasm2_text(text: str) -> str:
+    return _rename_duplicate_gate_definitions(text)
+
+
+def _qasm2_loads(text: str, source_path: Path) -> QuantumCircuit:
+    if hasattr(qasm2, "loads"):
+        return qasm2.loads(text, custom_instructions=QASM2_CUSTOM_INSTRUCTIONS)
+
+    with tempfile.NamedTemporaryFile("w", suffix=".qasm", encoding="utf-8", delete=False) as file_obj:
+        file_obj.write(text)
+        temp_path = Path(file_obj.name)
+    try:
+        return qasm2.load(str(temp_path), custom_instructions=QASM2_CUSTOM_INSTRUCTIONS)
+    finally:
+        try:
+            temp_path.unlink()
+        except OSError:
+            pass
+
+
+def load_qasm_circuit(path: Path) -> QuantumCircuit:
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    first_statement = normalize_qasm_text(text).splitlines()[0] if normalize_qasm_text(text) else ""
+
+    if first_statement.upper().startswith("OPENQASM 3"):
+        if qasm3 is None or not hasattr(qasm3, "loads"):
+            raise UnsupportedCircuitError("OpenQASM 3 parser is unavailable in this Qiskit environment")
+        try:
+            circuit = qasm3.loads(text)
+        except Exception as exc:  # noqa: BLE001
+            raise UnsupportedCircuitError(f"OpenQASM 3 circuit is unsupported: {exc}") from exc
+        if has_unsupported_conditionals(circuit):
+            raise UnsupportedCircuitError("OpenQASM 3 dynamic/control-flow circuit is unsupported")
+        return normalize_loaded_circuit(circuit)
+
+    if CONDITIONAL_QASM_RE.search(text):
+        raise UnsupportedCircuitError("QASM conditionals are unsupported by this static export/simulation flow")
+
+    processed_text = preprocess_qasm2_text(text)
+    if processed_text == text:
+        circuit = qasm2.load(str(path), custom_instructions=QASM2_CUSTOM_INSTRUCTIONS)
+    else:
+        circuit = _qasm2_loads(processed_text, path)
+
+    if has_unsupported_conditionals(circuit):
+        raise UnsupportedCircuitError("QASM conditionals are unsupported by this static export/simulation flow")
+    return normalize_loaded_circuit(circuit)
+
+
 def load_circuit(path: Path) -> QuantumCircuit:
     if path.suffix.lower() == ".real":
         return load_revlib_circuit(path)
     if path.suffix.lower() == ".qasm":
-        return normalize_loaded_circuit(
-            qasm2.load(str(path), custom_instructions=QASM2_CUSTOM_INSTRUCTIONS)
-        )
+        return load_qasm_circuit(path)
     raise ValueError(f"Unsupported extension for {path}")
 
 
@@ -690,9 +857,17 @@ def normalize_loaded_circuit(circuit: QuantumCircuit) -> QuantumCircuit:
 
 def make_backend_compatible(circuit: QuantumCircuit, backend: AerSimulator | None = None) -> QuantumCircuit:
     """Return a version decomposed/transpiled for Aer execution and QASM export."""
+    if has_unsupported_conditionals(circuit):
+        raise UnsupportedCircuitError("Conditional/control-flow circuit is unsupported")
     if backend is not None:
-        return transpile(circuit, backend=backend, optimization_level=0)
-    return normalize_loaded_circuit(circuit)
+        transpiled = transpile(circuit, backend=backend, optimization_level=0)
+        if has_unsupported_conditionals(transpiled):
+            raise UnsupportedCircuitError("Conditional/control-flow circuit is unsupported after transpilation")
+        return transpiled
+    normalized = normalize_loaded_circuit(circuit)
+    if has_unsupported_conditionals(normalized):
+        raise UnsupportedCircuitError("Conditional/control-flow circuit is unsupported after normalization")
+    return normalized
 
 
 def write_csv(rows: list[dict[str, Any]], path: Path, columns: list[str]) -> None:
@@ -834,6 +1009,12 @@ def build_inventory(
             row["depth"] = depth
             row["size"] = size
 
+        except UnsupportedCircuitError as exc:
+            error_message = str(exc).replace("\n", " ")
+            row["load_status"] = "unsupported"
+            row["eligible_by_threshold"] = False
+            row["exclusion_reason"] = f"unsupported:{error_message}"
+            print(f"Skipping unsupported circuit {row['source_file_path']}: {error_message}")
         except Exception as exc:  # noqa: BLE001
             error_message = str(exc).replace("\n", " ")
             row["load_status"] = "parse_error"
@@ -1212,6 +1393,13 @@ def build_argument_parser() -> argparse.ArgumentParser:
     parser.add_argument("--max-depth", type=int, default=2000)
     parser.add_argument("--gates", default="H,T,X,Y,Z")
     parser.add_argument("--modes", default="normal,empty,controlled")
+    parser.add_argument("--simulator-device", choices=["GPU", "CPU"], default="GPU")
+    parser.add_argument("--simulator-method", default="statevector")
+    parser.add_argument(
+        "--no-gpu-fallback-to-cpu",
+        action="store_true",
+        help="Fail instead of falling back to CPU when GPU AerSimulator is unavailable.",
+    )
     parser.add_argument(
         "--max-circuits",
         type=int,
@@ -1245,7 +1433,12 @@ def main() -> None:
     )
 
     injector = Injector()
-    evaluator = Evaluator()
+    backend = create_aer_simulator(
+        device=args.simulator_device,
+        method=args.simulator_method,
+        gpu_fallback_to_cpu=not args.no_gpu_fallback_to_cpu,
+    )
+    evaluator = Evaluator(backend=backend)
 
     metadata_rows, sensitivity_rows, runtime_error_rows = generate_trojan_and_sensitivity_dataset(
         prepared_circuits=prepared,
@@ -1289,6 +1482,7 @@ def main() -> None:
     print(f"Metadata rows: {len(metadata_rows)}")
     print(f"Sensitivity rows: {len(sensitivity_rows)}")
     print(f"Runtime errors skipped: {len(runtime_error_rows)}")
+    print(f"Simulator requested: device={args.simulator_device}, method={args.simulator_method}")
     print(f"Output directory: {split_dir}")
 
 

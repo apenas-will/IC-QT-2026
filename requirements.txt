@@ -16,6 +16,8 @@ sympy
 
 # Machine learning
 scikit-learn
+shap
+statsmodels
 
 # Graph and circuit analysis
 networkx

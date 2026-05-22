@@ -244,3 +244,6 @@ Both `metadata.csv` and `sensitivity.csv` preserve the original columns and appe
 - threshold eligibility/exclusion status
 
 `inventory.csv` includes one row per discovered input file (including skipped and dropped duplicates).
+
+
+python scripts/trojan_dataset_builder.py     --input-dir input_circuits     --output-dir output/dataset_trojan_final     --split-name full     --max-qubits 18     --max-depth 1500     --n-infected-per-circuit 10     --n-repetitions 15     --shots 512     --seed 42

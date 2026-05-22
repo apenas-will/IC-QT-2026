@@ -1,68 +1,110 @@
 OPENQASM 2.0;
 include "qelib1.inc";
-gate mcx q0,q1,q2,q3 { h q3; p(pi/8) q0; p(pi/8) q1; p(pi/8) q2; p(pi/8) q3; cx q0,q1; p(-pi/8) q1; cx q0,q1; cx q1,q2; p(-pi/8) q2; cx q0,q2; p(pi/8) q2; cx q1,q2; p(-pi/8) q2; cx q0,q2; cx q2,q3; p(-pi/8) q3; cx q1,q3; p(pi/8) q3; cx q2,q3; p(-pi/8) q3; cx q0,q3; p(pi/8) q3; cx q2,q3; p(-pi/8) q3; cx q1,q3; p(pi/8) q3; cx q2,q3; p(-pi/8) q3; cx q0,q3; h q3; }
-gate mcphase(param0) q0,q1,q2,q3,q4,q5 { h q5; p(pi/8) q0; p(pi/8) q1; p(pi/8) q2; p(pi/8) q5; cx q0,q1; p(-pi/8) q1; cx q0,q1; cx q1,q2; p(-pi/8) q2; cx q0,q2; p(pi/8) q2; cx q1,q2; p(-pi/8) q2; cx q0,q2; cx q2,q5; p(-pi/8) q5; cx q1,q5; p(pi/8) q5; cx q2,q5; p(-pi/8) q5; cx q0,q5; p(pi/8) q5; cx q2,q5; p(-pi/8) q5; cx q1,q5; p(pi/8) q5; cx q2,q5; p(-pi/8) q5; cx q0,q5; h q5; rz(-pi/4) q5; h q5; cx q4,q5; tdg q5; cx q3,q5; t q5; cx q4,q5; tdg q5; cx q3,q5; t q4; t q5; h q5; cx q3,q4; t q3; tdg q4; cx q3,q4; rz(pi/4) q5; h q5; p(pi/8) q0; p(pi/8) q1; p(pi/8) q2; p(pi/8) q5; cx q0,q1; p(-pi/8) q1; cx q0,q1; cx q1,q2; p(-pi/8) q2; cx q0,q2; p(pi/8) q2; cx q1,q2; p(-pi/8) q2; cx q0,q2; cx q2,q5; p(-pi/8) q5; cx q1,q5; p(pi/8) q5; cx q2,q5; p(-pi/8) q5; cx q0,q5; p(pi/8) q5; cx q2,q5; p(-pi/8) q5; cx q1,q5; p(pi/8) q5; cx q2,q5; p(-pi/8) q5; cx q0,q5; h q5; rz(-pi/4) q5; h q5; cx q4,q5; tdg q5; cx q3,q5; t q5; cx q4,q5; tdg q5; cx q3,q5; t q4; t q5; h q5; cx q3,q4; t q3; tdg q4; cx q3,q4; rz(pi/4) q5; h q4; cx q1,q4; tdg q4; cx q0,q4; t q4; cx q1,q4; tdg q4; cx q0,q4; t q1; t q4; h q4; cx q0,q1; t q0; tdg q1; cx q0,q1; rz(-pi/8) q4; h q4; cx q3,q4; tdg q4; cx q2,q4; t q4; cx q3,q4; tdg q4; cx q2,q4; t q3; t q4; h q4; cx q2,q3; t q2; tdg q3; cx q2,q3; rz(pi/8) q4; h q4; cx q1,q4; tdg q4; cx q0,q4; t q4; cx q1,q4; tdg q4; cx q0,q4; t q1; t q4; h q4; cx q0,q1; t q0; tdg q1; cx q0,q1; rz(-pi/8) q4; h q4; cx q3,q4; tdg q4; cx q2,q4; t q4; cx q3,q4; tdg q4; cx q2,q4; t q3; t q4; h q4; cx q2,q3; t q2; tdg q3; cx q2,q3; rz(pi/8) q4; h q3; cx q1,q3; tdg q3; cx q0,q3; t q3; cx q1,q3; tdg q3; cx q0,q3; t q1; t q3; h q3; cx q0,q1; t q0; tdg q1; cx q0,q1; rz(-pi/16) q3; cx q2,q3; rz(pi/16) q3; h q3; cx q1,q3; tdg q3; cx q0,q3; t q3; cx q1,q3; tdg q3; cx q0,q3; t q1; t q3; h q3; cx q0,q1; t q0; tdg q1; cx q0,q1; rz(-pi/16) q3; cx q2,q3; rz(pi/16) q3; cx q0,q2; rz(-pi/32) q2; cx q1,q2; rz(pi/32) q2; cx q0,q2; rz(-pi/32) q2; cx q1,q2; rz(pi/32) q2; crz(pi/16) q0,q1; p(pi/32) q0; }
-gate mcx_126399512753616 q0,q1,q2,q3,q4,q5 { h q5; mcphase(pi) q0,q1,q2,q3,q4,q5; h q5; }
-gate mcx_126399480165008 q0,q1,q2,q3,q4,q5 { h q5; mcphase(pi) q0,q1,q2,q3,q4,q5; h q5; }
-gate mcx_126399480157648 q0,q1,q2,q3,q4 { h q4; cp(pi/2) q3,q4; h q4; h q3; t q3; cx q2,q3; tdg q3; h q3; cx q0,q3; t q3; cx q1,q3; tdg q3; cx q0,q3; t q3; cx q1,q3; tdg q3; h q3; t q3; cx q2,q3; tdg q3; h q3; h q4; cp(-pi/2) q3,q4; h q4; h q3; t q3; cx q2,q3; tdg q3; h q3; t q3; cx q1,q3; tdg q3; cx q0,q3; t q3; cx q1,q3; tdg q3; cx q0,q3; h q3; t q3; cx q2,q3; tdg q3; h q3; h q4; cp(pi/8) q0,q4; h q4; cx q0,q1; h q4; cp(-pi/8) q1,q4; h q4; cx q0,q1; h q4; cp(pi/8) q1,q4; h q4; cx q1,q2; h q4; cp(-pi/8) q2,q4; h q4; cx q0,q2; h q4; cp(pi/8) q2,q4; h q4; cx q1,q2; h q4; cp(-pi/8) q2,q4; h q4; cx q0,q2; h q4; cp(pi/8) q2,q4; h q4; }
-gate mcx_126399517906704 q0,q1,q2,q3,q4,q5 { h q5; mcphase(pi) q0,q1,q2,q3,q4,q5; h q5; }
-gate mcx_126399517908816 q0,q1,q2,q3,q4 { h q4; cp(pi/2) q3,q4; h q4; h q3; t q3; cx q2,q3; tdg q3; h q3; cx q0,q3; t q3; cx q1,q3; tdg q3; cx q0,q3; t q3; cx q1,q3; tdg q3; h q3; t q3; cx q2,q3; tdg q3; h q3; h q4; cp(-pi/2) q3,q4; h q4; h q3; t q3; cx q2,q3; tdg q3; h q3; t q3; cx q1,q3; tdg q3; cx q0,q3; t q3; cx q1,q3; tdg q3; cx q0,q3; h q3; t q3; cx q2,q3; tdg q3; h q3; h q4; cp(pi/8) q0,q4; h q4; cx q0,q1; h q4; cp(-pi/8) q1,q4; h q4; cx q0,q1; h q4; cp(pi/8) q1,q4; h q4; cx q1,q2; h q4; cp(-pi/8) q2,q4; h q4; cx q0,q2; h q4; cp(pi/8) q2,q4; h q4; cx q1,q2; h q4; cp(-pi/8) q2,q4; h q4; cx q0,q2; h q4; cp(pi/8) q2,q4; h q4; }
-gate mcx_126399517915792 q0,q1,q2,q3,q4,q5 { h q5; mcphase(pi) q0,q1,q2,q3,q4,q5; h q5; }
-gate mcx_126399517907536 q0,q1,q2,q3,q4,q5 { h q5; mcphase(pi) q0,q1,q2,q3,q4,q5; h q5; }
-gate mcx_126399517913616 q0,q1,q2,q3,q4,q5 { h q5; mcphase(pi) q0,q1,q2,q3,q4,q5; h q5; }
-gate mcx_126399517901968 q0,q1,q2,q3,q4 { h q4; cp(pi/2) q3,q4; h q4; h q3; t q3; cx q2,q3; tdg q3; h q3; cx q0,q3; t q3; cx q1,q3; tdg q3; cx q0,q3; t q3; cx q1,q3; tdg q3; h q3; t q3; cx q2,q3; tdg q3; h q3; h q4; cp(-pi/2) q3,q4; h q4; h q3; t q3; cx q2,q3; tdg q3; h q3; t q3; cx q1,q3; tdg q3; cx q0,q3; t q3; cx q1,q3; tdg q3; cx q0,q3; h q3; t q3; cx q2,q3; tdg q3; h q3; h q4; cp(pi/8) q0,q4; h q4; cx q0,q1; h q4; cp(-pi/8) q1,q4; h q4; cx q0,q1; h q4; cp(pi/8) q1,q4; h q4; cx q1,q2; h q4; cp(-pi/8) q2,q4; h q4; cx q0,q2; h q4; cp(pi/8) q2,q4; h q4; cx q1,q2; h q4; cp(-pi/8) q2,q4; h q4; cx q0,q2; h q4; cp(pi/8) q2,q4; h q4; }
-gate mcx_126399503455760 q0,q1,q2,q3,q4,q5 { h q5; mcphase(pi) q0,q1,q2,q3,q4,q5; h q5; }
-gate mcx_126399503459536 q0,q1,q2,q3,q4,q5 { h q5; mcphase(pi) q0,q1,q2,q3,q4,q5; h q5; }
-gate mcx_126399503462224 q0,q1,q2,q3,q4 { h q4; cp(pi/2) q3,q4; h q4; h q3; t q3; cx q2,q3; tdg q3; h q3; cx q0,q3; t q3; cx q1,q3; tdg q3; cx q0,q3; t q3; cx q1,q3; tdg q3; h q3; t q3; cx q2,q3; tdg q3; h q3; h q4; cp(-pi/2) q3,q4; h q4; h q3; t q3; cx q2,q3; tdg q3; h q3; t q3; cx q1,q3; tdg q3; cx q0,q3; t q3; cx q1,q3; tdg q3; cx q0,q3; h q3; t q3; cx q2,q3; tdg q3; h q3; h q4; cp(pi/8) q0,q4; h q4; cx q0,q1; h q4; cp(-pi/8) q1,q4; h q4; cx q0,q1; h q4; cp(pi/8) q1,q4; h q4; cx q1,q2; h q4; cp(-pi/8) q2,q4; h q4; cx q0,q2; h q4; cp(pi/8) q2,q4; h q4; cx q1,q2; h q4; cp(-pi/8) q2,q4; h q4; cx q0,q2; h q4; cp(pi/8) q2,q4; h q4; }
-gate mcx_126399503460368 q0,q1,q2,q3,q4 { h q4; cp(pi/2) q3,q4; h q4; h q3; t q3; cx q2,q3; tdg q3; h q3; cx q0,q3; t q3; cx q1,q3; tdg q3; cx q0,q3; t q3; cx q1,q3; tdg q3; h q3; t q3; cx q2,q3; tdg q3; h q3; h q4; cp(-pi/2) q3,q4; h q4; h q3; t q3; cx q2,q3; tdg q3; h q3; t q3; cx q1,q3; tdg q3; cx q0,q3; t q3; cx q1,q3; tdg q3; cx q0,q3; h q3; t q3; cx q2,q3; tdg q3; h q3; h q4; cp(pi/8) q0,q4; h q4; cx q0,q1; h q4; cp(-pi/8) q1,q4; h q4; cx q0,q1; h q4; cp(pi/8) q1,q4; h q4; cx q1,q2; h q4; cp(-pi/8) q2,q4; h q4; cx q0,q2; h q4; cp(pi/8) q2,q4; h q4; cx q1,q2; h q4; cp(-pi/8) q2,q4; h q4; cx q0,q2; h q4; cp(pi/8) q2,q4; h q4; }
-gate mcx_126399503462160 q0,q1,q2,q3,q4 { h q4; cp(pi/2) q3,q4; h q4; h q3; t q3; cx q2,q3; tdg q3; h q3; cx q0,q3; t q3; cx q1,q3; tdg q3; cx q0,q3; t q3; cx q1,q3; tdg q3; h q3; t q3; cx q2,q3; tdg q3; h q3; h q4; cp(-pi/2) q3,q4; h q4; h q3; t q3; cx q2,q3; tdg q3; h q3; t q3; cx q1,q3; tdg q3; cx q0,q3; t q3; cx q1,q3; tdg q3; cx q0,q3; h q3; t q3; cx q2,q3; tdg q3; h q3; h q4; cp(pi/8) q0,q4; h q4; cx q0,q1; h q4; cp(-pi/8) q1,q4; h q4; cx q0,q1; h q4; cp(pi/8) q1,q4; h q4; cx q1,q2; h q4; cp(-pi/8) q2,q4; h q4; cx q0,q2; h q4; cp(pi/8) q2,q4; h q4; cx q1,q2; h q4; cp(-pi/8) q2,q4; h q4; cx q0,q2; h q4; cp(pi/8) q2,q4; h q4; }
-qreg q[11];
+qreg q[13];
+creg c[4];
+u(pi,0,pi) q[0];
+u(pi,0,pi) q[1];
+u(pi,0,pi) q[2];
+u(pi,0,pi) q[4];
+cx q[3],q[10];
+barrier q[0],q[1],q[2],q[3],q[4],q[5],q[6],q[7],q[8],q[9],q[10],q[11],q[12];
+u(pi/2,0,pi) q[5];
+cx q[0],q[5];
+u(0,0,-pi/4) q[5];
+cx q[2],q[5];
+u(0,0,pi/4) q[5];
+cx q[0],q[5];
+u(0,0,pi/4) q[0];
+u(0,0,-pi/4) q[5];
+cx q[2],q[5];
+cx q[2],q[0];
+u(0,0,-pi/4) q[0];
+u(0,0,pi/4) q[2];
+cx q[2],q[0];
+u(0,0,pi/4) q[5];
+u(pi/2,0,pi) q[5];
+u(pi/2,0,pi) q[6];
+cx q[1],q[6];
+u(0,0,-pi/4) q[6];
+cx q[2],q[6];
+u(0,0,pi/4) q[6];
+cx q[1],q[6];
+u(0,0,pi/4) q[1];
+u(0,0,-pi/4) q[6];
+cx q[2],q[6];
+cx q[2],q[1];
+u(0,0,-pi/4) q[1];
+u(0,0,pi/4) q[2];
+cx q[2],q[1];
+u(0,0,pi/4) q[6];
+u(pi/2,0,pi) q[6];
+u(pi/2,0,pi) q[7];
+cx q[0],q[7];
+u(0,0,-pi/4) q[7];
+cx q[3],q[7];
+u(0,0,pi/4) q[7];
+cx q[0],q[7];
+u(0,0,pi/4) q[0];
+u(0,0,-pi/4) q[7];
+cx q[3],q[7];
+cx q[3],q[0];
+u(0,0,-pi/4) q[0];
+u(0,0,pi/4) q[3];
+cx q[3],q[0];
+u(0,0,pi/4) q[7];
+u(pi/2,0,pi) q[7];
+u(pi/2,0,pi) q[8];
+cx q[1],q[8];
+u(0,0,-pi/4) q[8];
+cx q[3],q[8];
+u(0,0,pi/4) q[8];
+cx q[1],q[8];
+u(0,0,pi/4) q[1];
+u(0,0,-pi/4) q[8];
+cx q[3],q[8];
+cx q[3],q[1];
+u(0,0,-pi/4) q[1];
+u(0,0,pi/4) q[3];
+cx q[3],q[1];
+u(0,0,pi/4) q[8];
+u(pi/2,0,pi) q[8];
+u(pi/2,0,pi) q[9];
+cx q[0],q[9];
+u(0,0,-pi/4) q[9];
+cx q[4],q[9];
+u(0,0,pi/4) q[9];
+cx q[0],q[9];
+u(0,0,pi/4) q[0];
+u(0,0,-pi/4) q[9];
+cx q[4],q[9];
 cx q[4],q[0];
-cx q[10],q[0];
-mcx q[7],q[5],q[4],q[3];
-mcx q[7],q[5],q[4],q[2];
-cx q[7],q[1];
-cx q[7],q[0];
-x q[7];
-mcx_126399512753616 q[10],q[9],q[7],q[5],q[4],q[3];
-mcx_126399480165008 q[10],q[9],q[8],q[7],q[4],q[3];
-mcx q[10],q[7],q[4],q[1];
-mcx_126399480157648 q[10],q[8],q[7],q[4],q[2];
-mcx q[10],q[7],q[5],q[3];
-mcx q[10],q[7],q[5],q[2];
-mcx_126399517906704 q[10],q[8],q[7],q[6],q[4],q[3];
-h q[7];
-ccx q[8],q[7],q[2];
-mcx_126399517908816 q[8],q[7],q[6],q[5],q[3];
-x q[6];
-ccx q[9],q[6],q[3];
-mcx_126399517915792 q[10],q[7],q[6],q[5],q[4],q[3];
-x q[7];
-ccx q[7],q[6],q[3];
-x q[4];
-mcx q[10],q[5],q[4],q[3];
-mcx q[10],q[5],q[4],q[2];
-x q[10];
-mcx_126399517907536 q[10],q[9],q[7],q[5],q[4],q[3];
-mcx q[10],q[7],q[4],q[1];
-mcx_126399517913616 q[10],q[9],q[8],q[7],q[4],q[3];
-mcx_126399517901968 q[10],q[8],q[7],q[4],q[2];
-mcx_126399503455760 q[10],q[7],q[6],q[5],q[4],q[3];
-cx q[9],q[2];
-x q[6];
-mcx_126399503459536 q[10],q[8],q[7],q[6],q[4],q[3];
-cx q[6],q[2];
-x q[5];
-ccx q[8],q[5],q[2];
-ccx q[8],q[5],q[1];
-ccx q[9],q[5],q[3];
-mcx_126399503462224 q[9],q[8],q[7],q[5],q[3];
-mcx q[8],q[7],q[5],q[3];
-x q[5];
-x q[8];
-ccx q[8],q[5],q[1];
-mcx_126399503460368 q[9],q[8],q[7],q[5],q[3];
-mcx q[9],q[8],q[5],q[3];
-x q[5];
-x q[6];
-mcx_126399503462160 q[8],q[7],q[6],q[5],q[3];
+u(0,0,-pi/4) q[0];
+u(0,0,pi/4) q[4];
+cx q[4],q[0];
+u(0,0,pi/4) q[9];
+u(pi/2,0,pi) q[9];
+u(pi/2,0,pi) q[10];
+cx q[1],q[10];
+u(0,0,-pi/4) q[10];
+cx q[4],q[10];
+u(0,0,pi/4) q[10];
+cx q[1],q[10];
+u(0,0,pi/4) q[1];
+u(0,0,-pi/4) q[10];
+cx q[4],q[10];
+cx q[4],q[1];
+u(0,0,-pi/4) q[1];
+u(0,0,pi/4) q[4];
+cx q[4],q[1];
+u(0,0,pi/4) q[10];
+u(pi/2,0,pi) q[10];
+barrier q[0],q[1],q[2],q[3],q[4],q[5],q[6],q[7],q[8],q[9],q[10],q[11],q[12];
+cx q[6],q[11];
+cx q[7],q[11];
+cx q[8],q[12];
+cx q[9],q[12];
+barrier q[0],q[1],q[2],q[3],q[4],q[5],q[6],q[7],q[8],q[9],q[10],q[11],q[12];
+measure q[5] -> c[0];
+measure q[11] -> c[1];
+measure q[12] -> c[2];
+measure q[10] -> c[3];

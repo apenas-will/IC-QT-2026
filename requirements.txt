@@ -1,7 +1,8 @@
 # Quantum computing frameworks
-qiskit
-qiskit-aer
-qiskit-aer-gpu
+qiskit<2
+# Use either qiskit-aer or qiskit-aer-gpu, not both in the same environment.
+# The dataset generator targets GPU execution, so keep the GPU package here.
+qiskit-aer-gpu==0.15.1
 qiskit-ibm-runtime
 pennylane
 # cirq

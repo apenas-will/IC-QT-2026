@@ -1,0 +1,26 @@
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Test and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environments
+.venv/
+venv/
+env/
+
+# Jupyter local state
+.ipynb_checkpoints/
+
+# Runtime logs and process markers
+logs/
+*.log
+*.pid
+*.pid.log
+
+# OS/editor noise
+.DS_Store
+Thumbs.db

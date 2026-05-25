@@ -448,8 +448,8 @@ def run_shap_analysis(
 
 
 def run_analysis(
-    input_csv: Path | str = Path("output/dataset_trojan_final/full/sensitivity.csv"),
-    output_dir: Path | str = Path("output/sensibility_analysis/full"),
+    input_csv: Path | str = Path("results/datasets/dataset_trojan_final/full/sensitivity.csv"),
+    output_dir: Path | str = Path("results/sensitivity_analysis/full"),
     min_group_size: int = 10,
     shap_sample_size: int = 2000,
     random_state: int = 42,
@@ -505,8 +505,12 @@ def run_analysis(
 
 def build_argument_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Analyze sensitivity of trojan insertion factors.")
-    parser.add_argument("--input-csv", type=Path, default=Path("output/dataset_trojan_final/full/sensitivity.csv"))
-    parser.add_argument("--output-dir", type=Path, default=Path("output/sensibility_analysis/full"))
+    parser.add_argument(
+        "--input-csv",
+        type=Path,
+        default=Path("results/datasets/dataset_trojan_final/full/sensitivity.csv"),
+    )
+    parser.add_argument("--output-dir", type=Path, default=Path("results/sensitivity_analysis/full"))
     parser.add_argument("--min-group-size", type=int, default=10)
     parser.add_argument("--shap-sample-size", type=int, default=2000)
     parser.add_argument("--random-state", type=int, default=42)

@@ -41,8 +41,8 @@ if [[ -s "${PID_FILE}" ]] && kill -0 "$(cat "${PID_FILE}")" 2>/dev/null; then
 fi
 
 DEFAULT_ARGS=(
-  --input-dir input_circuits
-  --output-dir output/dataset_all_trojan
+  --input-dir data/raw/input_circuits
+  --output-dir results/datasets/dataset_all_trojan
   --split-name full
   --n-infected-per-circuit 10
   --n-repetitions 15

@@ -1,9 +1,0 @@
-{
-  "input_csv": "/home/ictrojans/Documents/IC-QT-2026/output/dataset_trojan_final/full/sensitivity.csv",
-  "output_dir": "/home/ictrojans/Documents/IC-QT-2026/output/sensibility_analysis/full",
-  "n_samples": 5350,
-  "median_repetitions_per_sample": 15,
-  "shap_model_r2": 0.8286080252957495,
-  "shap_model_mae": 0.08324724790462168,
-  "primary_target": "tvd_mean"
-}

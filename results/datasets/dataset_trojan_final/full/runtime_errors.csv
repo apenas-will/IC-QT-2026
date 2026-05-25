@@ -1,0 +1,2 @@
+level,stage,base_circuit_id,pair_id,sample_id,repetition,source_file_path,error_type,error_message
+circuit,golden_export,219,circuit_00219,,,/home/ictrojans/Documents/IC-QT-2026/data/raw/input_circuits/QASMBench/medium/cc_n12/cc_n12_transpiled.qasm,QASM2ExportError,'OpenQASM 2 only supports conditionals on single instructions'

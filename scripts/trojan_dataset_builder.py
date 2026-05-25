@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a trojan-injected quantum circuit dataset from input_circuits.
+"""Build a trojan-injected quantum circuit dataset from data/raw/input_circuits.
 
 The pipeline performs:
 1. Recursive discovery of .qasm and .real files.
@@ -1382,8 +1382,8 @@ def parse_csv_list(raw: str) -> list[str]:
 
 def build_argument_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Generate trojan and sensitivity datasets.")
-    parser.add_argument("--input-dir", type=Path, default=Path("input_circuits"))
-    parser.add_argument("--output-dir", type=Path, default=Path("output/dataset_all_trojan"))
+    parser.add_argument("--input-dir", type=Path, default=Path("data/raw/input_circuits"))
+    parser.add_argument("--output-dir", type=Path, default=Path("results/datasets/dataset_all_trojan"))
     parser.add_argument("--split-name", default="full")
     parser.add_argument("--n-infected-per-circuit", type=int, default=10)
     parser.add_argument("--n-repetitions", type=int, default=15)

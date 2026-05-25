@@ -1,249 +1,167 @@
 # IC-QT-2026
 
-This repository provides a reproducible Python environment for running experiments involving quantum circuits.
-It includes libraries for:
+Repositório de experimentos para geração e análise de datasets de circuitos quânticos com inserção de trojans. A estrutura foi organizada para uso direto em uma seção de resultados de pesquisa científica: dados de entrada, scripts reprodutíveis, notebooks exploratórios, testes automatizados e resultados gerados ficam separados por finalidade.
 
-* quantum circuit creation and simulation
-* benchmarking and compilation experiments
-* scientific computing
-* machine learning
-* graph analysis of circuits
-* visualization and experiment tracking
+## Visão Geral
 
-The environment can be created using **Conda**, with dependencies installed via `pip` using the provided `requirements.txt`.
+O fluxo experimental implementado neste repositório:
 
-## 1. Install Conda
+1. Descobre circuitos `.qasm` e `.real` em bases de entrada.
+2. Deduplica circuitos QASM por hash textual normalizado.
+3. Filtra circuitos por elegibilidade experimental.
+4. Gera pares golden/infected com inserções de portas trojan.
+5. Mede sensibilidade por TVD, coeficiente de Bhattacharyya e distância de Bhattacharyya.
+6. Produz análises estatísticas, gráficos e importância de fatores via SHAP.
 
-If Conda is not installed, install one of the following:
+## Estrutura do Repositório
 
-* Miniconda (recommended for lightweight environments)
-* Anaconda
+```text
+data/raw/input_circuits/        Bases originais de circuitos quantum/reversible
+notebooks/                      Notebooks exploratórios e análises interativas
+results/datasets/               Datasets trojan gerados e versionados
+results/figures/                Figuras finais independentes
+results/sensitivity_analysis/   Tabelas, métricas e gráficos da análise estatística
+scripts/                        Pipelines executáveis
+tests/                          Testes automatizados
+requirements.txt                Dependências Python do projeto
+script.sh                       Execução em background do gerador de dataset
+```
 
-After installation, ensure the `conda` command is available in your terminal.
+## Resultados Versionados
 
+Os resultados estão preservados no repositório para inspeção e reuso:
 
-## 2. Create the Conda Environment
+- `results/datasets/dataset_trojan_final/full/`: dataset principal com circuitos golden/infected, metadados, inventário e sensibilidade.
+- `results/datasets/dataset_*`: execuções auxiliares, testes robustos e smoke tests.
+- `results/sensitivity_analysis/full/`: métricas agregadas, testes de significância, gráficos e resultados SHAP.
+- `results/figures/cv_metrics_summary.png`: figura final de apoio para resultados de classificação.
 
-Create a clean environment with a compatible Python version:
+## Ambiente
+
+Recomendado:
+
+- Python 3.11
+- Conda ou virtualenv
+- Graphviz instalado no sistema quando necessário para visualizações
+
+Criação de ambiente com Conda:
 
 ```bash
 conda create -n ic-qt-2026 python=3.11 -y
-```
-
-Activate the environment:
-
-```bash
 conda activate ic-qt-2026
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-## 3. Install the Required Libraries
-
-Install all dependencies using the provided requirements file:
+Para notebooks:
 
 ```bash
-sudo apt install graphviz
-pip install -r requirements.txt
-```
-
-This will install:
-
-Quantum frameworks:
-
-* Qiskit
-* Qiskit Aer
-* Qiskit IBM Runtime
-* PennyLane
-* Cirq
-* pytket
-
-Scientific computing:
-
-* NumPy
-* SciPy
-* Pandas
-* SymPy
-
-Machine learning:
-
-* scikit-learn
-
-Graph and circuit analysis:
-
-* NetworkX
-* rustworkx
-
-Visualization:
-
-* Matplotlib
-* Seaborn
-
-Experiment utilities:
-
-* tqdm
-
-Notebook tools:
-
-* JupyterLab
-* Notebook
-* IPython kernel
-
-## 4. Register the Environment as a Jupyter Kernel
-
-To use this environment in Jupyter notebooks:
-
-```bash
-python -m ipykernel install --user --name quantum-exp
-```
-
-After this step, the kernel **quantum-exp** will appear as an option in Jupyter.
-
-# 5. Launch Jupyter
-
-To start working interactively:
-
-```bash
+python -m ipykernel install --user --name ic-qt-2026
 jupyter lab
 ```
 
-or
+Observação: `requirements.txt` usa `qiskit-aer-gpu==0.15.1` porque o gerador mira execução com GPU. Em ambientes sem GPU, substitua por `qiskit-aer` e não instale os dois pacotes no mesmo ambiente.
 
-```bash
-jupyter notebook
-```
+## Reprodução do Dataset
 
----
-
-## 6. Verify Installation
-
-You can test whether the environment works correctly by running:
-
-```python
-import qiskit
-import pennylane
-
-print("Environment ready for quantum circuit experiments.")
-```
-
----
-
-## 7. Recommended Usage
-
-This environment is suitable for experiments involving:
-
-* quantum circuit simulation
-* benchmarking quantum algorithms
-* transpilation and compilation studies
-* machine learning applied to quantum circuits
-* graph representations of circuits
-* visualization and analysis of experiment results
-
-
-# 8. Reproducibility
-
-For research projects or papers, it is recommended to:
-
-* commit `requirements.txt`
-* document the Python version used
-* export the environment when necessary
-
-Example:
-
-```bash
-conda env export > environment.yml
-```
-## 9. Trojan Dataset Generation
-
-A production-ready generator is available at:
-
-`python scripts/trojan_dataset_builder.py`
-
-It expands the previous notebook logic to process circuits recursively from `input_circuits/`, including both `.qasm` and `.real` files.
-
-### What the script does
-
-1. Discovers all candidate circuit files recursively.
-2. Deduplicates `.qasm` files using normalized text hashing.
-3. Loads circuits and filters eligibility by thresholds.
-4. Exports golden and infected circuits in QASM format.
-5. Writes CSV outputs for metadata, sensitivity, and full inventory traceability.
-
-### Default eligibility policy
-
-The default filtering policy is:
-
-- `num_qubits <= 32`
-- `depth <= 2000`
-
-These values can be changed via CLI flags.
-
-### Output structure
-
-By default, results are saved to:
-
-`output/dataset_all_trojan/full/`
-
-with:
-
-- `golden/`
-- `infected/`
-- `metadata.csv`
-- `sensitivity.csv`
-- `inventory.csv`
-- `runtime_errors.csv`
-
-### Example command
+Execução principal:
 
 ```bash
 python scripts/trojan_dataset_builder.py \
-  --input-dir input_circuits \
-  --output-dir output/dataset_all_trojan \
+  --input-dir data/raw/input_circuits \
+  --output-dir results/datasets/dataset_trojan_final \
   --split-name full \
+  --max-qubits 18 \
+  --max-depth 1500 \
   --n-infected-per-circuit 10 \
   --n-repetitions 15 \
   --shots 512 \
   --seed 42
 ```
 
-### Useful debug run
-
-`--max-circuits` limits the number of eligible circuits included in the dataset, so invalid or over-threshold inputs do not consume the limit.
+Execução curta para validação:
 
 ```bash
 python scripts/trojan_dataset_builder.py \
+  --input-dir data/raw/input_circuits \
+  --output-dir results/datasets/dataset_all_trojan_smoke \
+  --split-name full \
   --max-circuits 5 \
   --n-infected-per-circuit 1 \
   --n-repetitions 1 \
   --shots 64 \
-  --output-dir output/dataset_all_trojan_smoke
+  --seed 42
 ```
 
-### Runtime error handling
-
-If a circuit causes runtime failures (for example memory-related failures), the builder skips that full circuit, records the failure stage, and continues with the next circuit:
+Também é possível iniciar o gerador em background:
 
 ```bash
-python scripts/trojan_dataset_builder.py \
-  --input-dir input_circuits \
-  --output-dir output/dataset_all_trojan \
-  --split-name full
+./script.sh
 ```
 
-Skipped failures are written to `runtime_errors.csv` in the split output folder. The legacy `--ignore-runtime-errors` flag is still accepted, but runtime errors are skipped by circuit regardless of the flag.
+## Análise de Sensibilidade
 
-The default insertion modes are `normal,empty,controlled`. The `controlled` mode inserts one of `CX`, `CY`, `CZ`, `CH`, or `CT`, and records the target in `qubit` plus the control in `control_qubit`.
+Para regenerar as tabelas e figuras estatísticas a partir do dataset principal:
 
-### Key metadata additions
+```bash
+python scripts/sensibility_analysis.py \
+  --input-csv results/datasets/dataset_trojan_final/full/sensitivity.csv \
+  --output-dir results/sensitivity_analysis/full \
+  --min-group-size 10 \
+  --shap-sample-size 2000 \
+  --random-state 42
+```
 
-Both `metadata.csv` and `sensitivity.csv` preserve the original columns and append additional fields describing circuit nature, including:
+Principais saídas:
 
-- source path and filename
-- source dataset and topology
-- inferred family/subfamily
-- transpiled-variant flag
-- deduplication hash
-- threshold eligibility/exclusion status
+- `summary_metrics.csv`: estatísticas descritivas das métricas.
+- `numeric_significance.csv`: correlações de Spearman para fatores numéricos.
+- `categorical_significance.csv`: testes Mann-Whitney U ou Kruskal-Wallis.
+- `pairwise_significance.csv`: comparações pareadas para o alvo primário.
+- `shap_feature_importance.csv` e figuras SHAP: importância relativa dos fatores.
 
-`inventory.csv` includes one row per discovered input file (including skipped and dropped duplicates).
+## Verificação
 
+Testes automatizados:
 
-python scripts/trojan_dataset_builder.py     --input-dir input_circuits     --output-dir output/dataset_trojan_final     --split-name full     --max-qubits 18     --max-depth 1500     --n-infected-per-circuit 10     --n-repetitions 15     --shots 512     --seed 42
+```bash
+python -m pytest -q
+```
+
+Smoke test de imports essenciais:
+
+```bash
+python - <<'PY'
+import qiskit
+import qiskit_aer
+import numpy
+import pandas
+import sklearn
+import shap
+import matplotlib
+
+print("Ambiente pronto para os experimentos IC-QT-2026.")
+PY
+```
+
+No ambiente inspecionado durante esta organização, `python -m pytest -q` passou com 25 testes. O Python ativo era 3.13.5 e a maioria dos pacotes científicos/quantum ainda não estava instalada; por isso a reprodução completa deve usar o ambiente Python 3.11 descrito acima.
+
+## English Summary
+
+This repository contains reproducible experiments for generating and analyzing quantum circuit datasets with trojan gate insertions. Raw benchmark circuits are stored under `data/raw/input_circuits/`, generated datasets under `results/datasets/`, and statistical/SHAP outputs under `results/sensitivity_analysis/`.
+
+Recommended setup:
+
+```bash
+conda create -n ic-qt-2026 python=3.11 -y
+conda activate ic-qt-2026
+python -m pip install -r requirements.txt
+python -m pytest -q
+```
+
+Main reproduction commands:
+
+```bash
+python scripts/trojan_dataset_builder.py --input-dir data/raw/input_circuits --output-dir results/datasets/dataset_trojan_final --split-name full
+python scripts/sensibility_analysis.py --input-csv results/datasets/dataset_trojan_final/full/sensitivity.csv --output-dir results/sensitivity_analysis/full
+```

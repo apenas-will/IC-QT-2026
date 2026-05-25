@@ -35,3 +35,6 @@ tqdm
 jupyterlab
 notebook
 ipykernel
+
+# Verification
+pytest

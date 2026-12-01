@@ -24,3 +24,7 @@ logs/
 # OS/editor noise
 .DS_Store
 Thumbs.db
+
+# Dados brutos: cada fonte e baixada individualmente (ver data/raw/README.md)
+data/raw/*
+!data/raw/README.md

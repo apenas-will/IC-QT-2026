@@ -1,0 +1,28 @@
+{
+  "goldens": 484,
+  "infected": 4840,
+  "errors": 0,
+  "excluded_goldens": {
+    "control_flow": 46,
+    "midcircuit_measurement": 5
+  },
+  "empty_fallback": 3,
+  "infected_with_novel_gate_names": 2105,
+  "v1_position_method": {
+    "exact": 3586,
+    "text_alignment": 1254
+  },
+  "rel_depth_mid": {
+    "v1_median": 0.25,
+    "v1e_median": 0.5,
+    "v1_second_half": 0.2254,
+    "v1e_second_half": 0.4775,
+    "v1_ks_uniform_p": 0.0,
+    "v1e_ks_uniform_p": 2.4409505988358005e-15
+  },
+  "by_mode_median_rel_depth": {
+    "controlled": 0.5,
+    "empty": 0.5,
+    "normal": 0.4843
+  }
+}

@@ -1,0 +1,12 @@
+OPENQASM 2.0;
+include "qelib1.inc";
+gate mcphase(param0) q0,q1 { cp(3*pi/2) q0,q1; }
+qreg q[3];
+csx q[2],q[0];
+u(pi,0,pi) q[0];
+csx q[1],q[0];
+h q[0];
+cx q[2],q[1];
+mcphase(3*pi/2) q[1],q[0];
+h q[0];
+cx q[2],q[1];

@@ -1,0 +1,26 @@
+OPENQASM 2.0;
+include "qelib1.inc";
+gate mcx q0,q1,q2,q3,q4 { h q4; cp(pi/2) q3,q4; h q4; h q3; t q3; cx q2,q3; tdg q3; h q3; cx q0,q3; t q3; cx q1,q3; tdg q3; cx q0,q3; t q3; cx q1,q3; tdg q3; h q3; t q3; cx q2,q3; tdg q3; h q3; h q4; cp(-pi/2) q3,q4; h q4; h q3; t q3; cx q2,q3; tdg q3; h q3; t q3; cx q1,q3; tdg q3; cx q0,q3; t q3; cx q1,q3; tdg q3; cx q0,q3; h q3; t q3; cx q2,q3; tdg q3; h q3; h q4; cp(pi/8) q0,q4; h q4; cx q0,q1; h q4; cp(-pi/8) q1,q4; h q4; cx q0,q1; h q4; cp(pi/8) q1,q4; h q4; cx q1,q2; h q4; cp(-pi/8) q2,q4; h q4; cx q0,q2; h q4; cp(pi/8) q2,q4; h q4; cx q1,q2; h q4; cp(-pi/8) q2,q4; h q4; cx q0,q2; h q4; cp(pi/8) q2,q4; h q4; }
+qreg q[17];
+x q[0];
+x q[1];
+ccx q[2],q[1],q[0];
+x q[4];
+ccx q[4],q[3],q[0];
+x q[5];
+mcx q[6],q[5],q[2],q[1],q[0];
+mcx q[6],q[5],q[4],q[3],q[0];
+x q[8];
+mcx q[8],q[7],q[2],q[1],q[0];
+mcx q[8],q[7],q[4],q[3],q[0];
+x q[9];
+x q[12];
+x q[13];
+ccx q[14],q[13],q[0];
+u(0,0,pi/4) q[10];
+mcx q[14],q[13],q[10],q[9],q[0];
+x q[16];
+ccx q[16],q[15],q[0];
+mcx q[16],q[15],q[10],q[9],q[0];
+mcx q[14],q[13],q[12],q[11],q[0];
+mcx q[16],q[15],q[12],q[11],q[0];

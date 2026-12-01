@@ -1,0 +1,217 @@
+cell,version,measure,metric,level,value,ci_low,ci_high,n
+v1_sampled,v1,sampled,mean_tvd,all,0.3911793001033058,0.3741904788440907,0.4092888683625653,4840.0
+v1_sampled,v1,sampled,share_zero,all,0.3894628099173554,,,4840.0
+v1_sampled,v1,sampled,mean_tvd_by_gate,CH,0.13754197505482457,0.10554107510837606,0.1730991294901207,304.0
+v1_sampled,v1,sampled,share_zero_by_gate,CH,0.6217105263157895,,,304.0
+v1_sampled,v1,sampled,mean_tvd_by_gate,CT,0.0823326356438214,0.054500071274524824,0.11086780528985289,321.0
+v1_sampled,v1,sampled,share_zero_by_gate,CT,0.67601246105919,,,321.0
+v1_sampled,v1,sampled,mean_tvd_by_gate,CX,0.20616517372421284,0.15973326524246023,0.2539773236802945,307.0
+v1_sampled,v1,sampled,share_zero_by_gate,CX,0.6026058631921825,,,307.0
+v1_sampled,v1,sampled,mean_tvd_by_gate,CY,0.21423228533434652,0.173575606376811,0.2604116090778803,329.0
+v1_sampled,v1,sampled,share_zero_by_gate,CY,0.5835866261398176,,,329.0
+v1_sampled,v1,sampled,mean_tvd_by_gate,CZ,0.14268465909090908,0.10798469150495019,0.1792438212897416,352.0
+v1_sampled,v1,sampled,share_zero_by_gate,CZ,0.6505681818181818,,,352.0
+v1_sampled,v1,sampled,mean_tvd_by_gate,H,0.5231817487785015,0.5116963284069687,0.5365125309781771,614.0
+v1_sampled,v1,sampled,share_zero_by_gate,H,0.0,,,614.0
+v1_sampled,v1,sampled,mean_tvd_by_gate,T,0.08056065038385339,0.055783508366485664,0.11036751551048038,673.0
+v1_sampled,v1,sampled,share_zero_by_gate,T,0.6537890044576523,,,673.0
+v1_sampled,v1,sampled,mean_tvd_by_gate,X,0.8524191978193145,0.8138930528198909,0.8871566927093484,642.0
+v1_sampled,v1,sampled,share_zero_by_gate,X,0.037383177570093455,,,642.0
+v1_sampled,v1,sampled,mean_tvd_by_gate,Y,0.9073539486796213,0.8779223375717232,0.9366762008366669,669.0
+v1_sampled,v1,sampled,share_zero_by_gate,Y,0.004484304932735426,,,669.0
+v1_sampled,v1,sampled,mean_tvd_by_gate,Z,0.17701481352676207,0.13639157680144418,0.22142534679674153,629.0
+v1_sampled,v1,sampled,share_zero_by_gate,Z,0.6454689984101749,,,629.0
+v1_sampled,v1,sampled,mean_tvd_by_gate_class,Hadamard (H),0.5231817487785015,0.5116963284069687,0.5365125309781771,614.0
+v1_sampled,v1,sampled,share_zero_by_gate_class,Hadamard (H),0.0,,,614.0
+v1_sampled,v1,sampled,mean_tvd_by_gate_class,controladas,0.15638045050630295,0.1313587950013596,0.18293561304133202,1613.0
+v1_sampled,v1,sampled,share_zero_by_gate_class,controladas,0.6274023558586485,,,1613.0
+v1_sampled,v1,sampled,mean_tvd_by_gate_class,"fase (Z, T)",0.1271579381080389,0.09842107289337171,0.15941118146165587,1302.0
+v1_sampled,v1,sampled,share_zero_by_gate_class,"fase (Z, T)",0.6497695852534562,,,1302.0
+v1_sampled,v1,sampled,mean_tvd_by_gate_class,"inversão (X, Y)",0.880452262903636,0.8505612074661891,0.9064476697551349,1311.0
+v1_sampled,v1,sampled,share_zero_by_gate_class,"inversão (X, Y)",0.020594965675057208,,,1311.0
+v1_sampled,v1,sampled,mean_tvd_by_mode,controlled,0.15638045050630295,0.1313587950013596,0.18293561304133202,1613.0
+v1_sampled,v1,sampled,share_zero_by_mode,controlled,0.6274023558586485,,,1613.0
+v1_sampled,v1,sampled,mean_tvd_by_mode,empty,0.515821024249732,0.49209679560786007,0.5393191707442428,1555.0
+v1_sampled,v1,sampled,share_zero_by_mode,empty,0.2617363344051447,,,1555.0
+v1_sampled,v1,sampled,mean_tvd_by_mode,normal,0.5017729982805025,0.47791238247965007,0.525712096601141,1672.0
+v1_sampled,v1,sampled,share_zero_by_mode,normal,0.27870813397129185,,,1672.0
+v1_sampled,v1,sampled,epsilon2,gate,0.593726494689919,,,
+v1_sampled,v1,sampled,p_within_pair_permutation,gate,0.001,,,
+v1_sampled,v1,sampled,epsilon2,mode,0.16534996908591035,,,
+v1_sampled,v1,sampled,p_within_pair_permutation,mode,0.001,,,
+v1_sampled,v1,sampled,spearman,num_qubits,0.05852695926121272,,,
+v1_sampled,v1,sampled,spearman,depth_before,0.14032703651967698,,,
+v1_sampled,v1,sampled,spearman,size_before,0.17373024659025713,,,
+v1_sampled,v1,sampled,spearman,rel_depth,-0.005944968477441381,,,
+v1_sampled,v1,sampled,rf_r2_group_kfold,all,0.80479117398759,,,
+v1_sampled,v1,sampled,shap_mean,gate,0.4064930234495133,0.3976565990086225,0.41532944789040416,
+v1_sampled,v1,sampled,shap_mean,num_clbits,0.06782809036579722,0.06156170901527993,0.0740944717163145,
+v1_sampled,v1,sampled,shap_mean,source_family,0.03201737212120629,0.03071107857141962,0.033323665670992965,
+v1_sampled,v1,sampled,shap_mean,rel_depth,0.022318727856403257,0.020617530224475513,0.024019925488331,
+v1_sampled,v1,sampled,shap_mean,size_before,0.012147050676383102,0.011675057235074202,0.012619044117692001,
+v1_sampled,v1,sampled,shap_mean,num_qubits,0.008921420597189094,0.007373727292183026,0.010469113902195163,
+v1_sampled,v1,sampled,shap_mean,depth_before,0.007258023179553555,0.0062801546592854696,0.00823589169982164,
+v1_sampled,v1,sampled,shap_mean,qubit,0.003582880203789446,0.002648500231753172,0.00451726017582572,
+v1_sampled,v1,sampled,shap_mean,mode,0.003497944175367654,0.0028446694022166647,0.004151218948518643,
+v1e_sampled,v1e,sampled,mean_tvd,all,0.4071916429924242,0.389412390316557,0.4259127365053175,4840.0
+v1e_sampled,v1e,sampled,share_zero,all,0.3739669421487603,,,4840.0
+v1e_sampled,v1e,sampled,mean_tvd_by_gate,CH,0.20171669407894738,0.16636482533670036,0.23902065133997352,304.0
+v1e_sampled,v1e,sampled,share_zero_by_gate,CH,0.5197368421052632,,,304.0
+v1e_sampled,v1e,sampled,mean_tvd_by_gate,CT,0.08920771677050884,0.059394510288229146,0.11856961589622664,321.0
+v1e_sampled,v1e,sampled,share_zero_by_gate,CT,0.6635514018691588,,,321.0
+v1e_sampled,v1e,sampled,mean_tvd_by_gate,CX,0.2872917514929425,0.23760087325841223,0.3431399436826194,307.0
+v1e_sampled,v1e,sampled,share_zero_by_gate,CX,0.5374592833876222,,,307.0
+v1e_sampled,v1e,sampled,mean_tvd_by_gate,CY,0.2949563069908815,0.24538914411953525,0.35065482044795926,329.0
+v1e_sampled,v1e,sampled,share_zero_by_gate,CY,0.5167173252279635,,,329.0
+v1e_sampled,v1e,sampled,mean_tvd_by_gate,CZ,0.16576408617424243,0.13030070915994424,0.20343049770043026,352.0
+v1e_sampled,v1e,sampled,share_zero_by_gate,CZ,0.6448863636363636,,,352.0
+v1e_sampled,v1e,sampled,mean_tvd_by_gate,H,0.5256202921416938,0.5124377315138539,0.5413736095139632,614.0
+v1e_sampled,v1e,sampled,share_zero_by_gate,H,0.0,,,614.0
+v1e_sampled,v1e,sampled,mean_tvd_by_gate,T,0.0859999922610203,0.06099005395739381,0.11577658692129389,673.0
+v1e_sampled,v1e,sampled,share_zero_by_gate,T,0.6404160475482912,,,673.0
+v1e_sampled,v1e,sampled,mean_tvd_by_gate,X,0.8388479199117342,0.802197545806931,0.8749253189343982,642.0
+v1e_sampled,v1e,sampled,share_zero_by_gate,X,0.04361370716510903,,,642.0
+v1e_sampled,v1e,sampled,mean_tvd_by_gate,Y,0.8998604493647235,0.8688313306351645,0.9299978201562259,669.0
+v1e_sampled,v1e,sampled,share_zero_by_gate,Y,0.004484304932735426,,,669.0
+v1e_sampled,v1e,sampled,mean_tvd_by_gate,Z,0.1845882187334393,0.1449416743832249,0.22920432190975903,629.0
+v1e_sampled,v1e,sampled,share_zero_by_gate,Z,0.6597774244833068,,,629.0
+v1e_sampled,v1e,sampled,mean_tvd_by_gate_class,Hadamard (H),0.5256202921416938,0.5124377315138539,0.5413736095139632,614.0
+v1e_sampled,v1e,sampled,share_zero_by_gate_class,Hadamard (H),0.0,,,614.0
+v1e_sampled,v1e,sampled,mean_tvd_by_gate_class,controladas,0.20678592878177313,0.1773755948334618,0.23805776451000993,1613.0
+v1e_sampled,v1e,sampled,share_zero_by_gate_class,controladas,0.578425294482331,,,1613.0
+v1e_sampled,v1e,sampled,mean_tvd_by_gate_class,"fase (Z, T)",0.1336282522081413,0.10343164174289576,0.164445077805191,1302.0
+v1e_sampled,v1e,sampled,share_zero_by_gate_class,"fase (Z, T)",0.6497695852534562,,,1302.0
+v1e_sampled,v1e,sampled,mean_tvd_by_gate_class,"inversão (X, Y)",0.8699824601131452,0.84053879597515,0.8963104939959461,1311.0
+v1e_sampled,v1e,sampled,share_zero_by_gate_class,"inversão (X, Y)",0.02364607170099161,,,1311.0
+v1e_sampled,v1e,sampled,mean_tvd_by_mode,controlled,0.20678592878177313,0.1773755948334618,0.23805776451000993,1613.0
+v1e_sampled,v1e,sampled,share_zero_by_mode,controlled,0.578425294482331,,,1613.0
+v1e_sampled,v1e,sampled,mean_tvd_by_mode,empty,0.5107914657020365,0.48890549172465975,0.5347472120410216,1555.0
+v1e_sampled,v1e,sampled,share_zero_by_mode,empty,0.2707395498392283,,,1555.0
+v1e_sampled,v1e,sampled,mean_tvd_by_mode,normal,0.5041753108801834,0.4807294242517755,0.5273659494297973,1672.0
+v1e_sampled,v1e,sampled,share_zero_by_mode,normal,0.2727272727272727,,,1672.0
+v1e_sampled,v1e,sampled,epsilon2,gate,0.5517480120571111,,,
+v1e_sampled,v1e,sampled,p_within_pair_permutation,gate,0.001,,,
+v1e_sampled,v1e,sampled,epsilon2,mode,0.12363114048996598,,,
+v1e_sampled,v1e,sampled,p_within_pair_permutation,mode,0.001,,,
+v1e_sampled,v1e,sampled,spearman,num_qubits,0.06581279461514741,,,
+v1e_sampled,v1e,sampled,spearman,depth_before,0.12685848373966546,,,
+v1e_sampled,v1e,sampled,spearman,size_before,0.16507570386556164,,,
+v1e_sampled,v1e,sampled,spearman,rel_depth,0.05174537307323331,,,
+v1e_sampled,v1e,sampled,rf_r2_group_kfold,all,0.7267051384838144,,,
+v1e_sampled,v1e,sampled,shap_mean,gate,0.39568836141893055,0.38832285351018425,0.40305386932767684,
+v1e_sampled,v1e,sampled,shap_mean,num_clbits,0.06230466410433162,0.05953870914088598,0.06507061906777727,
+v1e_sampled,v1e,sampled,shap_mean,source_family,0.03215399105743967,0.030890925048294136,0.0334170570665852,
+v1e_sampled,v1e,sampled,shap_mean,rel_depth,0.016228812404381655,0.014807550783072138,0.017650074025691173,
+v1e_sampled,v1e,sampled,shap_mean,size_before,0.01598494575670205,0.0139250068561893,0.018044884657214797,
+v1e_sampled,v1e,sampled,shap_mean,num_qubits,0.010278016433136332,0.008962714002067447,0.011593318864205216,
+v1e_sampled,v1e,sampled,shap_mean,depth_before,0.009847037931367607,0.007836268422962207,0.011857807439773008,
+v1e_sampled,v1e,sampled,shap_mean,mode,0.005782203007979982,0.004913733592202319,0.006650672423757644,
+v1e_sampled,v1e,sampled,shap_mean,qubit,0.004321147759377741,0.003941470613745325,0.004700824905010157,
+v1_exact,v1,exact,mean_tvd,all,0.3404667932481637,0.3256616274444606,0.3554792528907855,4840.0
+v1_exact,v1,exact,share_zero,all,0.5299586776859504,,,4840.0
+v1_exact,v1,exact,mean_tvd_by_gate,CH,0.09536811766904527,0.07293699655392284,0.1209944281488947,304.0
+v1_exact,v1,exact,share_zero_by_gate,CH,0.7532894736842105,,,304.0
+v1_exact,v1,exact,mean_tvd_by_gate,CT,0.01296931116669429,0.008110492357387209,0.018554740192430617,321.0
+v1_exact,v1,exact,share_zero_by_gate,CT,0.8878504672897196,,,321.0
+v1_exact,v1,exact,mean_tvd_by_gate,CX,0.13782507770385047,0.10419130342953924,0.17595491634570792,307.0
+v1_exact,v1,exact,share_zero_by_gate,CX,0.7817589576547231,,,307.0
+v1_exact,v1,exact,mean_tvd_by_gate,CY,0.1539622466514738,0.11842230324397465,0.19226806982302472,329.0
+v1_exact,v1,exact,share_zero_by_gate,CY,0.7750759878419453,,,329.0
+v1_exact,v1,exact,mean_tvd_by_gate,CZ,0.0960327121115955,0.06807490551804407,0.1293813824968679,352.0
+v1_exact,v1,exact,share_zero_by_gate,CZ,0.8380681818181818,,,352.0
+v1_exact,v1,exact,mean_tvd_by_gate,H,0.4975333519122535,0.48698442416968063,0.5101827260034156,614.0
+v1_exact,v1,exact,share_zero_by_gate,H,0.0016286644951140066,,,614.0
+v1_exact,v1,exact,mean_tvd_by_gate,T,0.02014348766476037,0.014502437741680946,0.026473177042950068,673.0
+v1_exact,v1,exact,share_zero_by_gate,T,0.8692421991084696,,,673.0
+v1_exact,v1,exact,mean_tvd_by_gate,X,0.7981046227318764,0.7496457168527082,0.8443123131780965,642.0
+v1_exact,v1,exact,share_zero_by_gate,X,0.14953271028037382,,,642.0
+v1_exact,v1,exact,mean_tvd_by_gate,Y,0.8728484060249223,0.8381958107766854,0.9091134668007892,669.0
+v1_exact,v1,exact,share_zero_by_gate,Y,0.0687593423019432,,,669.0
+v1_exact,v1,exact,mean_tvd_by_gate,Z,0.11538002114701108,0.08516124566434698,0.14866337757671172,629.0
+v1_exact,v1,exact,share_zero_by_gate,Z,0.8473767885532592,,,629.0
+v1_exact,v1,exact,mean_tvd_by_gate_class,Hadamard (H),0.4975333519122535,0.48698442416968063,0.5101827260034156,614.0
+v1_exact,v1,exact,share_zero_by_gate_class,Hadamard (H),0.0016286644951140066,,,614.0
+v1_exact,v1,exact,mean_tvd_by_gate_class,controladas,0.09914720974742544,0.08320718814929902,0.11675523563567083,1613.0
+v1_exact,v1,exact,share_zero_by_gate_class,controladas,0.8084314941103534,,,1613.0
+v1_exact,v1,exact,mean_tvd_by_gate_class,"fase (Z, T)",0.06615253494612418,0.049271035288616004,0.08362946738713527,1302.0
+v1_exact,v1,exact,share_zero_by_gate_class,"fase (Z, T)",0.858678955453149,,,1302.0
+v1_exact,v1,exact,mean_tvd_by_gate_class,"inversão (X, Y)",0.8362461872040715,0.7992763995115876,0.8706913459774721,1311.0
+v1_exact,v1,exact,share_zero_by_gate_class,"inversão (X, Y)",0.10831426392067124,,,1311.0
+v1_exact,v1,exact,mean_tvd_by_mode,controlled,0.09914720974742544,0.08320718814929902,0.11675523563567083,1613.0
+v1_exact,v1,exact,share_zero_by_mode,controlled,0.8084314941103534,,,1613.0
+v1_exact,v1,exact,mean_tvd_by_mode,empty,0.46909180968462744,0.445651904313918,0.4934971184764239,1555.0
+v1_exact,v1,exact,share_zero_by_mode,empty,0.37556270096463024,,,1555.0
+v1_exact,v1,exact,mean_tvd_by_mode,normal,0.4536465705376312,0.427965897606449,0.47643874556336,1672.0
+v1_exact,v1,exact,share_zero_by_mode,normal,0.4049043062200957,,,1672.0
+v1_exact,v1,exact,epsilon2,gate,0.6202428253198277,,,
+v1_exact,v1,exact,p_within_pair_permutation,gate,0.001,,,
+v1_exact,v1,exact,epsilon2,mode,0.17318641502718995,,,
+v1_exact,v1,exact,p_within_pair_permutation,mode,0.001,,,
+v1_exact,v1,exact,spearman,num_qubits,-0.05787310596112361,,,
+v1_exact,v1,exact,spearman,depth_before,-0.0046692215254324106,,,
+v1_exact,v1,exact,spearman,size_before,-0.010852490057427706,,,
+v1_exact,v1,exact,spearman,rel_depth,0.08489584964633302,,,
+v1_exact,v1,exact,rf_r2_group_kfold,all,0.8057581984025849,,,
+v1_exact,v1,exact,shap_mean,gate,0.42198531641306714,0.41474910491187883,0.42922152791425544,
+v1_exact,v1,exact,shap_mean,source_family,0.049510508225033355,0.045998712756465526,0.05302230369360118,
+v1_exact,v1,exact,shap_mean,num_clbits,0.03904523897545132,0.03649268391191639,0.04159779403898625,
+v1_exact,v1,exact,shap_mean,rel_depth,0.02393819522295041,0.022224814876328144,0.025651575569572677,
+v1_exact,v1,exact,shap_mean,depth_before,0.0065456349438335615,0.005262353926430137,0.007828915961236986,
+v1_exact,v1,exact,shap_mean,num_qubits,0.005662875561538642,0.004830867150489915,0.00649488397258737,
+v1_exact,v1,exact,shap_mean,size_before,0.00513738379661483,0.00426884481140783,0.006005922781821831,
+v1_exact,v1,exact,shap_mean,mode,0.003476460637426188,0.003029872354872005,0.0039230489199803716,
+v1_exact,v1,exact,shap_mean,qubit,0.0034160242054738386,0.0028346276256505923,0.003997420785297085,
+v1e_exact,v1e,exact,mean_tvd,all,0.36096481735411984,0.3466169714355479,0.3758581878808465,4840.0
+v1e_exact,v1e,exact,share_zero,all,0.47665289256198345,,,4840.0
+v1e_exact,v1e,exact,mean_tvd_by_gate,CH,0.17115064265749813,0.1413166231709454,0.20126904375577614,304.0
+v1e_exact,v1e,exact,share_zero_by_gate,CH,0.5756578947368421,,,304.0
+v1e_exact,v1e,exact,mean_tvd_by_gate,CT,0.025663186892766237,0.017582066494426236,0.034254671907505314,321.0
+v1e_exact,v1e,exact,share_zero_by_gate,CT,0.7881619937694704,,,321.0
+v1e_exact,v1e,exact,mean_tvd_by_gate,CX,0.22795567211607876,0.18809066762631035,0.278499691380225,307.0
+v1e_exact,v1e,exact,share_zero_by_gate,CX,0.6710097719869706,,,307.0
+v1e_exact,v1e,exact,mean_tvd_by_gate,CY,0.24214248833255647,0.19894808097288946,0.2948945768222802,329.0
+v1e_exact,v1e,exact,share_zero_by_gate,CY,0.6413373860182371,,,329.0
+v1e_exact,v1e,exact,mean_tvd_by_gate,CZ,0.12432752627513853,0.09510151494993489,0.1561094914845246,352.0
+v1e_exact,v1e,exact,share_zero_by_gate,CZ,0.7840909090909091,,,352.0
+v1e_exact,v1e,exact,mean_tvd_by_gate,H,0.5018119579641945,0.4901203384513082,0.5169178257224722,614.0
+v1e_exact,v1e,exact,share_zero_by_gate,H,0.003257328990228013,,,614.0
+v1e_exact,v1e,exact,mean_tvd_by_gate,T,0.030076900915131027,0.022247626677665854,0.03801606907797549,673.0
+v1e_exact,v1e,exact,share_zero_by_gate,T,0.7964338781575037,,,673.0
+v1e_exact,v1e,exact,mean_tvd_by_gate,X,0.784453577797056,0.7394876599534842,0.8310625405435382,642.0
+v1e_exact,v1e,exact,share_zero_by_gate,X,0.14797507788161993,,,642.0
+v1e_exact,v1e,exact,mean_tvd_by_gate,Y,0.8647267389186772,0.8253490033120467,0.898414635912714,669.0
+v1e_exact,v1e,exact,share_zero_by_gate,Y,0.0687593423019432,,,669.0
+v1e_exact,v1e,exact,mean_tvd_by_gate,Z,0.13182161620887609,0.10013607560447413,0.16735962568014592,629.0
+v1e_exact,v1e,exact,share_zero_by_gate,Z,0.8060413354531002,,,629.0
+v1e_exact,v1e,exact,mean_tvd_by_gate_class,Hadamard (H),0.5018119579641945,0.4901203384513082,0.5169178257224722,614.0
+v1e_exact,v1e,exact,share_zero_by_gate_class,Hadamard (H),0.003257328990228013,,,614.0
+v1e_exact,v1e,exact,mean_tvd_by_gate_class,controladas,0.15727107105415586,0.1367628136234806,0.18105179233734192,1613.0
+v1e_exact,v1e,exact,share_zero_by_gate_class,controladas,0.6949783013019218,,,1613.0
+v1e_exact,v1e,exact,mean_tvd_by_gate_class,"fase (Z, T)",0.07923006982432124,0.06032509180394086,0.09805469025070863,1302.0
+v1e_exact,v1e,exact,share_zero_by_gate_class,"fase (Z, T)",0.8010752688172043,,,1302.0
+v1e_exact,v1e,exact,mean_tvd_by_gate_class,"inversão (X, Y)",0.8254167698568307,0.7891232138044627,0.8590754420722537,1311.0
+v1e_exact,v1e,exact,share_zero_by_gate_class,"inversão (X, Y)",0.10755148741418764,,,1311.0
+v1e_exact,v1e,exact,mean_tvd_by_mode,controlled,0.15727107105415586,0.1367628136234806,0.18105179233734192,1613.0
+v1e_exact,v1e,exact,share_zero_by_mode,controlled,0.6949783013019218,,,1613.0
+v1e_exact,v1e,exact,mean_tvd_by_mode,empty,0.4662684153681385,0.44318405949295064,0.49102190430733295,1555.0
+v1e_exact,v1e,exact,share_zero_by_mode,empty,0.3729903536977492,,,1555.0
+v1e_exact,v1e,exact,mean_tvd_by_mode,normal,0.45953594048213603,0.43504633597826425,0.48294767940288397,1672.0
+v1e_exact,v1e,exact,share_zero_by_mode,normal,0.3624401913875598,,,1672.0
+v1e_exact,v1e,exact,epsilon2,gate,0.5527553598225922,,,
+v1e_exact,v1e,exact,p_within_pair_permutation,gate,0.001,,,
+v1e_exact,v1e,exact,epsilon2,mode,0.12316016620349707,,,
+v1e_exact,v1e,exact,p_within_pair_permutation,mode,0.001,,,
+v1e_exact,v1e,exact,spearman,num_qubits,-0.032356622795097274,,,
+v1e_exact,v1e,exact,spearman,depth_before,0.014350694413656244,,,
+v1e_exact,v1e,exact,spearman,size_before,0.022006452949095673,,,
+v1e_exact,v1e,exact,spearman,rel_depth,0.054216008803751964,,,
+v1e_exact,v1e,exact,rf_r2_group_kfold,all,0.7223017856654558,,,
+v1e_exact,v1e,exact,shap_mean,gate,0.40587590773952087,0.3987241342634368,0.41302768121560496,
+v1e_exact,v1e,exact,shap_mean,source_family,0.04532893889926219,0.04140161492080113,0.04925626287772325,
+v1e_exact,v1e,exact,shap_mean,num_clbits,0.039142903817877724,0.036669964590308704,0.04161584304544674,
+v1e_exact,v1e,exact,shap_mean,rel_depth,0.017406863056157372,0.01614472928864094,0.018668996823673803,
+v1e_exact,v1e,exact,shap_mean,size_before,0.01100527777238811,0.009785810964520835,0.012224744580255383,
+v1e_exact,v1e,exact,shap_mean,depth_before,0.008771048163368166,0.00727636201293341,0.010265734313802923,
+v1e_exact,v1e,exact,shap_mean,num_qubits,0.007062671887808918,0.0056495446179462075,0.008475799157671628,
+v1e_exact,v1e,exact,shap_mean,mode,0.006755148410355636,0.006282804226401239,0.007227492594310032,
+v1e_exact,v1e,exact,shap_mean,qubit,0.004711174032966579,0.004296138908266496,0.005126209157666662,

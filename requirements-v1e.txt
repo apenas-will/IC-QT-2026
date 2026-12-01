@@ -1,0 +1,16 @@
+# Ambiente da versao estendida (QTBench V1-E e reanalise do V1): scripts/analyze_v1_limitations.py
+# e scripts/v1_extended/. Usa Qiskit 2.x; o gerador do V1 (scripts/trojan_dataset_builder.py)
+# continua com requirements.txt (Qiskit 1.x).
+# Versoes do ambiente de referencia (Python 3.12, macOS) em que os resultados foram gerados.
+
+qiskit==2.6.2
+qiskit-aer==0.18.4
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.1
+scikit-learn==1.9.1
+shap==0.54.1
+statsmodels==0.15.0
+joblib==1.6.0
+matplotlib==3.11.2
+seaborn==0.13.2

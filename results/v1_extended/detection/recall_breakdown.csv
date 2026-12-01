@@ -1,0 +1,35 @@
+scenario,pipeline,by,level,n,recall
+v1_logical,BoW + LinearSVC,tvd_band,0 (invisível),2565,0.7009746588693957
+v1_logical,BoW + LinearSVC,tvd_band,"(0; 0,1]",41,0.5853658536585366
+v1_logical,BoW + LinearSVC,tvd_band,"(0,1; 0,5]",891,0.6947250280583613
+v1_logical,BoW + LinearSVC,tvd_band,"(0,5; 1]",1343,0.5539836187639613
+v1_logical,BoW + LinearSVC,gate,CH,304,0.8322368421052632
+v1_logical,BoW + LinearSVC,gate,CT,321,0.778816199376947
+v1_logical,BoW + LinearSVC,gate,CX,307,0.23452768729641693
+v1_logical,BoW + LinearSVC,gate,CY,329,0.729483282674772
+v1_logical,BoW + LinearSVC,gate,CZ,352,0.7556818181818182
+v1_logical,BoW + LinearSVC,gate,H,614,0.741042345276873
+v1_logical,BoW + LinearSVC,gate,T,673,0.7414561664190193
+v1_logical,BoW + LinearSVC,gate,X,642,0.22897196261682243
+v1_logical,BoW + LinearSVC,gate,Y,669,0.7757847533632287
+v1_logical,BoW + LinearSVC,gate,Z,629,0.7694753577106518
+v1_logical,BoW + LinearSVC,mode,controlled,1613,0.6701797892126472
+v1_logical,BoW + LinearSVC,mode,empty,1555,0.645016077170418
+v1_logical,BoW + LinearSVC,mode,normal,1672,0.6584928229665071
+v1e,BoW + LinearSVC,tvd_band,0 (invisível),2307,0.4312960554833117
+v1e,BoW + LinearSVC,tvd_band,"(0; 0,1]",65,0.4
+v1e,BoW + LinearSVC,tvd_band,"(0,1; 0,5]",1057,0.3339640491958373
+v1e,BoW + LinearSVC,tvd_band,"(0,5; 1]",1411,0.43302622253720763
+v1e,BoW + LinearSVC,gate,CH,304,0.3223684210526316
+v1e,BoW + LinearSVC,gate,CT,321,0.5763239875389408
+v1e,BoW + LinearSVC,gate,CX,307,0.2899022801302932
+v1e,BoW + LinearSVC,gate,CY,329,0.2674772036474164
+v1e,BoW + LinearSVC,gate,CZ,352,0.32954545454545453
+v1e,BoW + LinearSVC,gate,H,614,0.30456026058631924
+v1e,BoW + LinearSVC,gate,T,673,0.4561664190193165
+v1e,BoW + LinearSVC,gate,X,642,0.3177570093457944
+v1e,BoW + LinearSVC,gate,Y,669,0.5381165919282511
+v1e,BoW + LinearSVC,gate,Z,629,0.5580286168521462
+v1e,BoW + LinearSVC,mode,controlled,1613,0.35709857408555484
+v1e,BoW + LinearSVC,mode,empty,1555,0.44308681672025724
+v1e,BoW + LinearSVC,mode,normal,1672,0.430622009569378

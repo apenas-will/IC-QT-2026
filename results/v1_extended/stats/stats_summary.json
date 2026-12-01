@@ -1,0 +1,306 @@
+{
+  "measurement": {
+    "published_vs_exact": {
+      "n": 4840,
+      "mean_diff": 0.0506625488231173,
+      "sd_diff": 0.16604474167571473,
+      "loa_low": -0.2747851448612836,
+      "loa_high": 0.3761102425075181,
+      "spearman": 0.8993736328028706,
+      "share_abs_diff_gt_0_05": 0.15289256198347106,
+      "by_visibility": {
+        "invisible": {
+          "n": 2565,
+          "mean_diff": 0.07273092308317088
+        },
+        "masked": {
+          "n": 17,
+          "mean_diff": 0.3924807915779189
+        },
+        "visible": {
+          "n": 2258,
+          "mean_diff": 0.02302025914027004
+        }
+      }
+    },
+    "floor": {
+      "goldens": 484,
+      "floor_p95_median": 0.0,
+      "floor_p95_p90": 0.16996809895833315,
+      "share_goldens_deterministic": 0.7107438016528925
+    }
+  },
+  "theory": {
+    "v1": {
+      "n": 3586,
+      "bound_holds": 3586,
+      "exact_zero": 1749,
+      "zero_with_unit_fidelity": 1582,
+      "unit_fidelity_but_tvd_above_1e9": 0,
+      "max_tvd_with_unit_fidelity": 0.0,
+      "spearman_tvd_bound": 0.8736589626243996,
+      "median_gap_bound_minus_tvd": 0.0
+    },
+    "v1e": {
+      "n": 4840,
+      "bound_holds": 4840,
+      "exact_zero": 2307,
+      "zero_with_unit_fidelity": 2050,
+      "unit_fidelity_but_tvd_above_1e9": 0,
+      "max_tvd_with_unit_fidelity": 1.7296844277078622e-10,
+      "spearman_tvd_bound": 0.8670434036437124,
+      "median_gap_bound_minus_tvd": 5.021538740379583e-13
+    }
+  },
+  "factor_tests": {
+    "v1": {
+      "gate": {
+        "H": 3001.355031722646,
+        "epsilon2": 0.6202428253198277,
+        "p_naive": 0.0,
+        "p_within_pair_permutation": 0.001,
+        "n": 4840
+      },
+      "mode": {
+        "H": 838.0490623165722,
+        "epsilon2": 0.17318641502718995,
+        "p_naive": 1.04702809635168e-182,
+        "p_within_pair_permutation": 0.001,
+        "n": 4840
+      }
+    },
+    "v1e": {
+      "gate": {
+        "H": 2674.7831861815234,
+        "epsilon2": 0.5527553598225922,
+        "p_naive": 0.0,
+        "p_within_pair_permutation": 0.001,
+        "n": 4840
+      },
+      "mode": {
+        "H": 595.9720442587223,
+        "epsilon2": 0.12316016620349707,
+        "p_naive": 3.857579675979272e-130,
+        "p_within_pair_permutation": 0.001,
+        "n": 4840
+      }
+    }
+  },
+  "position": {
+    "pairs": 4840,
+    "pairs_moved": 3908,
+    "mean_delta": 0.02049802410595616,
+    "mean_delta_ci": [
+      0.0128753047739413,
+      0.028594649880595548
+    ],
+    "wilcoxon_p": 8.985391501916978e-18,
+    "unchanged_when_not_moved_max_abs_delta": 4.440892098500626e-16,
+    "invisible_share_v1": 0.5299586776859504,
+    "invisible_share_v1e": 0.47665289256198345,
+    "by_gate": [
+      {
+        "gate": "X",
+        "n": 642,
+        "mean_delta": -0.01365104493482047,
+        "ci_low": -0.037073853660319823,
+        "ci_high": 0.00832475724887658,
+        "invisible_v1": 0.14953271028037382,
+        "invisible_v1e": 0.14797507788161993
+      },
+      {
+        "gate": "Y",
+        "n": 669,
+        "mean_delta": -0.008121667106245074,
+        "ci_low": -0.02210080872266436,
+        "ci_high": 0.0049544306515120935,
+        "invisible_v1": 0.0687593423019432,
+        "invisible_v1e": 0.0687593423019432
+      },
+      {
+        "gate": "H",
+        "n": 614,
+        "mean_delta": 0.004278606051941006,
+        "ci_low": -0.0030083766099525894,
+        "ci_high": 0.011658027873224671,
+        "invisible_v1": 0.0016286644951140066,
+        "invisible_v1e": 0.003257328990228013
+      },
+      {
+        "gate": "Z",
+        "n": 629,
+        "mean_delta": 0.016441595061865037,
+        "ci_low": -0.01165250134560948,
+        "ci_high": 0.04504463359016424,
+        "invisible_v1": 0.8473767885532592,
+        "invisible_v1e": 0.8060413354531002
+      },
+      {
+        "gate": "T",
+        "n": 673,
+        "mean_delta": 0.00993341325037066,
+        "ci_low": 0.0050959875322450264,
+        "ci_high": 0.014903955430882765,
+        "invisible_v1": 0.8692421991084696,
+        "invisible_v1e": 0.7964338781575037
+      },
+      {
+        "gate": "CX",
+        "n": 307,
+        "mean_delta": 0.09013059441222826,
+        "ci_low": 0.05037538810560219,
+        "ci_high": 0.13173322625736716,
+        "invisible_v1": 0.7817589576547231,
+        "invisible_v1e": 0.6710097719869706
+      },
+      {
+        "gate": "CY",
+        "n": 329,
+        "mean_delta": 0.08818024168108261,
+        "ci_low": 0.048807613866775824,
+        "ci_high": 0.13031065938376335,
+        "invisible_v1": 0.7750759878419453,
+        "invisible_v1e": 0.6413373860182371
+      },
+      {
+        "gate": "CZ",
+        "n": 352,
+        "mean_delta": 0.028294814163543017,
+        "ci_low": -0.0027274693589824433,
+        "ci_high": 0.058208489241965596,
+        "invisible_v1": 0.8380681818181818,
+        "invisible_v1e": 0.7840909090909091
+      },
+      {
+        "gate": "CH",
+        "n": 304,
+        "mean_delta": 0.07578252498845287,
+        "ci_low": 0.0503546267958732,
+        "ci_high": 0.10137927584315733,
+        "invisible_v1": 0.7532894736842105,
+        "invisible_v1e": 0.5756578947368421
+      },
+      {
+        "gate": "CT",
+        "n": 321,
+        "mean_delta": 0.012693875726071946,
+        "ci_low": 0.006044828074204415,
+        "ci_high": 0.01925881165822771,
+        "invisible_v1": 0.8878504672897196,
+        "invisible_v1e": 0.7881619937694704
+      }
+    ],
+    "paper_spearman_position_vs_published_tvd": 0.14882079313689445,
+    "spearman_true_rel_depth_vs_exact_tvd_v1e": 0.054216008803751964
+  },
+  "shap": {
+    "v1_paper_features": {
+      "random_kfold": {
+        "r2": 0.8110176529697072,
+        "mae": 0.0888541123331189,
+        "shap_mean": {
+          "gate": 0.4127,
+          "num_clbits_v1": 0.0627,
+          "source_family": 0.0318,
+          "position": 0.0186,
+          "size_before": 0.0109,
+          "num_qubits": 0.009,
+          "depth_before": 0.0057,
+          "qubit": 0.0051,
+          "mode": 0.0037
+        },
+        "shap_sd": {
+          "depth_before": 0.001,
+          "gate": 0.0125,
+          "mode": 0.0004,
+          "num_clbits_v1": 0.0042,
+          "num_qubits": 0.0007,
+          "position": 0.0016,
+          "qubit": 0.0007,
+          "size_before": 0.0019,
+          "source_family": 0.0007
+        }
+      },
+      "group_kfold": {
+        "r2": 0.7907004001412152,
+        "mae": 0.09531650603732116,
+        "shap_mean": {
+          "gate": 0.406,
+          "num_clbits_v1": 0.0629,
+          "source_family": 0.0313,
+          "position": 0.0187,
+          "size_before": 0.0109,
+          "num_qubits": 0.0091,
+          "depth_before": 0.0058,
+          "qubit": 0.0049,
+          "mode": 0.0037
+        },
+        "shap_sd": {
+          "depth_before": 0.001,
+          "gate": 0.0096,
+          "mode": 0.0003,
+          "num_clbits_v1": 0.0052,
+          "num_qubits": 0.0016,
+          "position": 0.002,
+          "qubit": 0.0011,
+          "size_before": 0.0007,
+          "source_family": 0.001
+        }
+      }
+    },
+    "v1e_true_position": {
+      "random_kfold": {
+        "r2": 0.7394968101413933,
+        "mae": 0.11184948957137256,
+        "shap_mean": {
+          "gate": 0.4113,
+          "source_family": 0.046,
+          "num_clbits": 0.0382,
+          "rel_depth_v1e": 0.0168,
+          "size_before": 0.0109,
+          "depth_before": 0.0099,
+          "num_qubits": 0.0073,
+          "mode": 0.0065,
+          "qubit": 0.0048
+        },
+        "shap_sd": {
+          "depth_before": 0.0017,
+          "gate": 0.0083,
+          "mode": 0.001,
+          "num_clbits": 0.0011,
+          "num_qubits": 0.0006,
+          "qubit": 0.0006,
+          "rel_depth_v1e": 0.0013,
+          "size_before": 0.0013,
+          "source_family": 0.0032
+        }
+      },
+      "group_kfold": {
+        "r2": 0.7223720035375589,
+        "mae": 0.11454330175639658,
+        "shap_mean": {
+          "gate": 0.406,
+          "source_family": 0.0453,
+          "num_clbits": 0.0391,
+          "rel_depth_v1e": 0.0174,
+          "size_before": 0.011,
+          "depth_before": 0.0088,
+          "num_qubits": 0.007,
+          "mode": 0.0068,
+          "qubit": 0.0047
+        },
+        "shap_sd": {
+          "depth_before": 0.0015,
+          "gate": 0.0072,
+          "mode": 0.0005,
+          "num_clbits": 0.0025,
+          "num_qubits": 0.0014,
+          "qubit": 0.0004,
+          "rel_depth_v1e": 0.0013,
+          "size_before": 0.0012,
+          "source_family": 0.004
+        }
+      }
+    }
+  }
+}

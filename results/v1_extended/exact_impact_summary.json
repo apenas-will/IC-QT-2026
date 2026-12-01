@@ -1,0 +1,34 @@
+{
+  "v1": {
+    "pairs": 4840,
+    "errors": 0,
+    "with_bound": 3586,
+    "bound_holds": 3586,
+    "exact_zero": 2565,
+    "zero_explained_by_bound": 1581,
+    "visibility": {
+      "invisible": 2565,
+      "masked": 17,
+      "visible": 2258
+    },
+    "median_tvd_exact": 0.0,
+    "published_minus_exact": {
+      "mean": 0.0506625488231173,
+      "p95_abs": 0.3513411458333335
+    }
+  },
+  "v1e": {
+    "pairs": 4840,
+    "errors": 0,
+    "with_bound": 4840,
+    "bound_holds": 4840,
+    "exact_zero": 2307,
+    "zero_explained_by_bound": 1992,
+    "visibility": {
+      "invisible": 2307,
+      "masked": 42,
+      "visible": 2491
+    },
+    "median_tvd_exact": 0.14644660940672588
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "n_infected": 5350,
+  "n_trojan_located": 5350,
+  "position_bias": {
+    "rel_depth_mid_quantiles": {
+      "p10": 0.0,
+      "p25": 0.0702,
+      "p50": 0.2368,
+      "p75": 0.5,
+      "p90": 0.625
+    },
+    "fraction_in_second_half": 0.2144,
+    "ks_vs_uniform_pvalue": 0.0,
+    "index_fraction_quantiles": {
+      "p10": 0.0,
+      "p25": 0.0338,
+      "p50": 0.1579,
+      "p75": 0.3571,
+      "p90": 0.5556
+    },
+    "rel_depth_mid_median_by_num_qubits": {
+      "2-4": 0.2749,
+      "5-8": 0.2795,
+      "9-18": 0.1613
+    }
+  },
+  "logical_groups": {
+    "n_golden_circuits": 535,
+    "n_logical_groups": 367,
+    "n_groups_with_multiple_goldens": 91,
+    "n_goldens_in_shared_groups": 259,
+    "examples": {
+      "revlib:alu": 12,
+      "revlib:rd53": 12,
+      "revlib:decod24": 9,
+      "revlib:4mod5": 8,
+      "revlib:rd32": 8,
+      "revlib:4gt4": 6,
+      "revlib:hwb8": 6,
+      "revlib:one-two-three": 5,
+      "revlib:sym9": 5,
+      "revlib:4gt11": 4
+    }
+  },
+  "novel_gate_names_fraction_by_gate": {
+    "CH": 1.0,
+    "CT": 1.0,
+    "CX": 0.2196,
+    "CY": 1.0,
+    "CZ": 1.0,
+    "H": 0.9753,
+    "T": 1.0,
+    "X": 0.8917,
+    "Y": 1.0,
+    "Z": 1.0
+  },
+  "trivial_token_rule": {
+    "tokens": [
+      "ch",
+      "cp",
+      "cy",
+      "cz",
+      "h",
+      "s",
+      "t",
+      "tdg",
+      "y",
+      "z"
+    ],
+    "recall": 0.7426,
+    "specificity": 0.9794,
+    "balanced_accuracy": 0.861,
+    "accuracy": 0.7641
+  },
+  "goldens_with_control_flow": 46
+}

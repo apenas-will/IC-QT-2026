@@ -1,0 +1,50 @@
+{
+  "scenarios": {
+    "v1_paper": {
+      "n": 5885,
+      "infected": 5350,
+      "groups": 535,
+      "token_rule": {
+        "balanced_accuracy": 0.8610280373831776,
+        "recall": 0.7426168224299066,
+        "specificity": 0.9794392523364486
+      }
+    },
+    "v1_logical": {
+      "n": 5324,
+      "infected": 4840,
+      "groups": 321,
+      "token_rule": {
+        "balanced_accuracy": 0.8611570247933884,
+        "recall": 0.7450413223140496,
+        "specificity": 0.9772727272727273
+      }
+    },
+    "v1e": {
+      "n": 5324,
+      "infected": 4840,
+      "groups": 321,
+      "token_rule": {
+        "balanced_accuracy": 0.5,
+        "recall": 0.022727272727272728,
+        "specificity": 0.9772727272727273
+      }
+    },
+    "v1e_consistent": {
+      "n": 3134,
+      "infected": 2735,
+      "groups": 296,
+      "token_rule": {
+        "balanced_accuracy": 0.49441565522581593,
+        "recall": 0.013893967093235832,
+        "specificity": 0.974937343358396
+      }
+    }
+  },
+  "best_pipeline": {
+    "v1_paper": "BoW + LinearSVC",
+    "v1_logical": "BoW + LinearSVC",
+    "v1e": "BoW + LinearSVC",
+    "v1e_consistent": "TF-IDF + ComplementNB"
+  }
+}

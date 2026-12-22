@@ -1,0 +1,645 @@
+QTBench (Quantum Trojan Benchmark) - Data License
+=================================================
+
+Copyright (c) 2026 Wildisley José de Souza Filho, Bryan Kano Ferreira and
+Victor Takashi Hayashi
+
+This file has four parts:
+
+  Part 1 - What is licensed under CC BY 4.0
+  Part 2 - Third-party material and the terms that continue to apply to it
+  Part 3 - Third-party notices (QASMBench, VeriQBench, RevLib)
+  Part 4 - Creative Commons Attribution 4.0 International, legal code
+
+The source code of this repository is licensed separately, under the MIT
+License (see LICENSE).
+
+
+=======================================================================
+Part 1 - What is licensed under CC BY 4.0
+=======================================================================
+
+The QTBench datasets in this repository
+
+  QTBench V1     results/datasets/dataset_trojan_final/
+  QTBench V1-E   results/datasets/dataset_trojan_v1e/
+
+and the analysis outputs under results/ are licensed under the Creative
+Commons Attribution 4.0 International License (CC BY 4.0),
+https://creativecommons.org/licenses/by/4.0/, reproduced in Part 4.
+
+The license covers only the material in which the QTBench authors hold
+copyright or database rights: the trojan insertions, the labels, the
+metadata (CSV and JSON files), the golden/infected pairing, the selection
+and arrangement of the datasets, the checksum manifests and the analysis
+outputs. It does not grant any right in the third-party material described
+in Part 2.
+
+To give attribution, cite QTBench as indicated in CITATION.cff and keep a
+link to this license.
+
+
+=======================================================================
+Part 2 - Third-party material
+=======================================================================
+
+Every golden circuit, and the unmodified part of every infected circuit, is
+derived from one of three public benchmark suites: QASMBench, VeriQBench or
+RevLib. The QTBench authors do not own that material and do not relicense
+it. It remains subject to the terms of its source. Where those terms are
+more restrictive than CC BY 4.0, they prevail for that material.
+
+The source of each circuit file is recorded per file, in the source_dataset
+and source_file_path columns of the metadata (metadata.csv in V1,
+metadata_erratum.csv in V1-E):
+
+  source_dataset  source_file_path  Source      Version used     Terms
+  --------------  ----------------  ----------  ---------------  ------------------------------
+  QASMBench       QASMBench/...     QASMBench   commit 357b942   BSD-style license, Battelle
+                                                                 Memorial Institute (Part 3.1)
+  other           Benchmark/...     VeriQBench  commit dc2651c   MIT License, Veri-Q (Part 3.2)
+  revlib          revlib/...        RevLib      317 .real files  No open license; RevLib
+                                                                 website terms (Part 3.3)
+
+  Full commit hashes:
+    QASMBench   357b942396d5c2b7cbc1c229c585a6ef5ccaebac
+    VeriQBench  dc2651cacf01367ae8ffa54e4e81c0afdcc11c71
+
+  The VeriQBench LICENSE was added after dc2651c, in commit 1c03e45.
+  Between dc2651c and 9be108313844e30c5df5780989a68cac4d966cfe only
+  LICENSE and README.md changed, so the circuit files used here are
+  identical to the MIT-licensed ones.
+
+In short:
+
+  - QASMBench- and VeriQBench-derived circuits may be used, modified and
+    redistributed, provided that the copyright and license notices in
+    Part 3 are kept with them. The name of Battelle may not be used without
+    Battelle's written consent.
+
+  - RevLib publishes no license for its circuit files. The only terms on
+    revlib.org are the website's legal notice, quoted in Part 3.3. That
+    notice allows copying for private, scientific and non-commercial
+    purposes with reference to the copyright, and requires the prior
+    written consent of the Group of Computer Architecture of the University
+    of Bremen for other uses, including storing on another server. It is
+    not stated whether this generic website notice was meant to cover the
+    benchmark files. Read it conservatively: use RevLib-derived circuits
+    only for non-commercial scientific purposes, cite RevLib, and ask the
+    RevLib maintainers before any other use.
+
+When you use circuits from these sources, please also cite them:
+
+  QASMBench   A. Li, S. Stein, S. Krishnamoorthy and J. Ang. QASMBench: A
+              Low-Level Quantum Benchmark Suite for NISQ Evaluation and
+              Simulation. ACM Transactions on Quantum Computing 4(2), 2023.
+              https://doi.org/10.1145/3550488
+
+  VeriQBench  K. Chen et al. VeriQBench: A Benchmark for Multiple Types of
+              Quantum Circuits. arXiv:2206.10880, 2022.
+              https://arxiv.org/abs/2206.10880
+
+  RevLib      R. Wille, D. Grosse, L. Teuber, G. W. Dueck and R. Drechsler.
+              RevLib: An Online Resource for Reversible Functions and
+              Reversible Circuits. 38th International Symposium on
+              Multiple Valued Logic (ISMVL), pp. 220-225, 2008.
+              https://doi.org/10.1109/ISMVL.2008.43
+
+
+=======================================================================
+Part 3 - Third-party notices
+=======================================================================
+
+-----------------------------------------------------------------------
+3.1 QASMBench (https://github.com/pnnl/QASMBench)
+    LICENSE and NOTICE files, reproduced verbatim from commit
+    357b942396d5c2b7cbc1c229c585a6ef5ccaebac
+-----------------------------------------------------------------------
+
+QASMBench Benchmark Suite:
+A low-level OpenQASM benchmark suite for NISQ evaluation and simulation.
+
+06/04/2020 by Ang Li from High-Performance-Computing Group,
+ACMD, PCSD, Pacific Northwest National Laboratory (PNNL),
+Richland, WA, 99354, USA.
+
+
+Copyright © 2020, Battelle Memorial Institute
+
+1.Battelle Memorial Institute (hereinafter Battelle) hereby grants permission
+to any person or entity lawfully obtaining a copy of this software and associated
+documentation files (hereinafter “the Software”) to redistribute and use the
+Software in source and binary forms, with or without modification.  Such person
+or entity may use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the Software, and may permit others to do so, subject to the
+following conditions:
+
+- Redistributions of source code must retain the above copyright notice, this list
+of conditions and the following disclaimers.
+
+- Redistributions in binary form must reproduce the above copyright notice, this list
+of conditions and the following disclaimer in the documentation and/or other materials
+provided with the distribution.
+
+- Other than as used herein, neither the name Battelle Memorial Institute or Battelle
+may be used in any form whatsoever without the express written consent of Battelle.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT
+SHALL BATTELLE OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+This material was prepared as an account of work sponsored by an agency of the United
+States Government. Neither the United States Government nor the United States Department
+of Energy, nor Battelle, nor any of their employees, nor any jurisdiction or organization
+that has cooperated in the development of these materials, makes any warranty, express or
+implied, or assumes any legal liability or responsibility for the accuracy, completeness,
+or usefulness or any information, apparatus, product, software, or process disclosed, or
+represents that its use would not infringe privately owned rights.
+
+Reference herein to any specific commercial product, process, or service by trade name,
+trademark, manufacturer, or otherwise does not necessarily constitute or imply its
+endorsement, recommendation, or favoring by the United States Government or any agency
+thereof, or Battelle Memorial Institute. The views and opinions of authors expressed
+herein do not necessarily state or reflect those of the United States Government or
+any agency thereof.
+
+
+
+                    PACIFIC NORTHWEST NATIONAL LABORATORY
+                         operated by BATTELLE for the
+                      UNITED STATES DEPARTMENT OF ENERGY
+                       under Contract DE-AC05-76RL01830
+
+-----------------------------------------------------------------------
+3.2 VeriQBench (https://github.com/Veri-Q/Benchmark)
+    LICENSE file, reproduced verbatim from commit
+    9be108313844e30c5df5780989a68cac4d966cfe
+-----------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Veri-Q
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-----------------------------------------------------------------------
+3.3 RevLib (http://www.revlib.org)
+    No license file is distributed with the RevLib circuits. The
+    statements below are quoted from revlib.org as accessed on
+    2026-12-21.
+-----------------------------------------------------------------------
+
+From http://www.revlib.org/impressum.php, section "Copyright - Group of
+Computer Architecture":
+
+  "All rights reserved, Group of Computer Architecture and the University
+  Bremen, D-28359 Bremen. The online documents and websites including
+  their parts are protected by copyright. They may only be copied or
+  printed for private, scientific and non-commercial information purposes
+  provided that reference is made to copyright. The Group of Computer
+  Architecture reserves the right to withdraw this permission at any time.
+  It is prohibited to reproduce, archive, save on another server, include
+  in news groups, use in online services or save to CD-ROM without the
+  prior written consent of the Group of Computer Architecture."
+
+From http://www.revlib.org/cite.php:
+
+  "If you use RevLib or the provided tools for your research, we would be
+  thankful if you refer to this page by citing the following publication:
+  Robert Wille, Daniel Große, Lisa Teuber, Gerhard W. Dueck, Rolf
+  Drechsler: RevLib: An Online Resource for Reversible Functions and
+  Reversible Circuits. Int'l Symp. on Multi-Valued Logic, 2008"
+
+From http://www.revlib.org/about.php:
+
+  "the provided circuits can serve as benchmarks e.g. for the empirical
+  evaluation of verification approaches, testing methods, or similar
+  purposes."
+
+Copyright in the RevLib circuits belongs to the Group of Computer
+Architecture of the University of Bremen and to the authors of the
+individual realizations.
+
+
+=======================================================================
+Part 4 - Creative Commons Attribution 4.0 International, legal code
+         (https://creativecommons.org/licenses/by/4.0/legalcode.txt)
+=======================================================================
+
+Attribution 4.0 International
+
+=======================================================================
+
+Creative Commons Corporation ("Creative Commons") is not a law firm and
+does not provide legal services or legal advice. Distribution of
+Creative Commons public licenses does not create a lawyer-client or
+other relationship. Creative Commons makes its licenses and related
+information available on an "as-is" basis. Creative Commons gives no
+warranties regarding its licenses, any material licensed under their
+terms and conditions, or any related information. Creative Commons
+disclaims all liability for damages resulting from their use to the
+fullest extent possible.
+
+Using Creative Commons Public Licenses
+
+Creative Commons public licenses provide a standard set of terms and
+conditions that creators and other rights holders may use to share
+original works of authorship and other material subject to copyright
+and certain other rights specified in the public license below. The
+following considerations are for informational purposes only, are not
+exhaustive, and do not form part of our licenses.
+
+     Considerations for licensors: Our public licenses are
+     intended for use by those authorized to give the public
+     permission to use material in ways otherwise restricted by
+     copyright and certain other rights. Our licenses are
+     irrevocable. Licensors should read and understand the terms
+     and conditions of the license they choose before applying it.
+     Licensors should also secure all rights necessary before
+     applying our licenses so that the public can reuse the
+     material as expected. Licensors should clearly mark any
+     material not subject to the license. This includes other CC-
+     licensed material, or material used under an exception or
+     limitation to copyright. More considerations for licensors:
+    wiki.creativecommons.org/Considerations_for_licensors
+
+     Considerations for the public: By using one of our public
+     licenses, a licensor grants the public permission to use the
+     licensed material under specified terms and conditions. If
+     the licensor's permission is not necessary for any reason--for
+     example, because of any applicable exception or limitation to
+     copyright--then that use is not regulated by the license. Our
+     licenses grant only permissions under copyright and certain
+     other rights that a licensor has authority to grant. Use of
+     the licensed material may still be restricted for other
+     reasons, including because others have copyright or other
+     rights in the material. A licensor may make special requests,
+     such as asking that all changes be marked or described.
+     Although not required by our licenses, you are encouraged to
+     respect those requests where reasonable. More considerations
+     for the public:
+    wiki.creativecommons.org/Considerations_for_licensees
+
+=======================================================================
+
+Creative Commons Attribution 4.0 International Public License
+
+By exercising the Licensed Rights (defined below), You accept and agree
+to be bound by the terms and conditions of this Creative Commons
+Attribution 4.0 International Public License ("Public License"). To the
+extent this Public License may be interpreted as a contract, You are
+granted the Licensed Rights in consideration of Your acceptance of
+these terms and conditions, and the Licensor grants You such rights in
+consideration of benefits the Licensor receives from making the
+Licensed Material available under these terms and conditions.
+
+
+Section 1 -- Definitions.
+
+  a. Adapted Material means material subject to Copyright and Similar
+     Rights that is derived from or based upon the Licensed Material
+     and in which the Licensed Material is translated, altered,
+     arranged, transformed, or otherwise modified in a manner requiring
+     permission under the Copyright and Similar Rights held by the
+     Licensor. For purposes of this Public License, where the Licensed
+     Material is a musical work, performance, or sound recording,
+     Adapted Material is always produced where the Licensed Material is
+     synched in timed relation with a moving image.
+
+  b. Adapter's License means the license You apply to Your Copyright
+     and Similar Rights in Your contributions to Adapted Material in
+     accordance with the terms and conditions of this Public License.
+
+  c. Copyright and Similar Rights means copyright and/or similar rights
+     closely related to copyright including, without limitation,
+     performance, broadcast, sound recording, and Sui Generis Database
+     Rights, without regard to how the rights are labeled or
+     categorized. For purposes of this Public License, the rights
+     specified in Section 2(b)(1)-(2) are not Copyright and Similar
+     Rights.
+
+  d. Effective Technological Measures means those measures that, in the
+     absence of proper authority, may not be circumvented under laws
+     fulfilling obligations under Article 11 of the WIPO Copyright
+     Treaty adopted on December 20, 1996, and/or similar international
+     agreements.
+
+  e. Exceptions and Limitations means fair use, fair dealing, and/or
+     any other exception or limitation to Copyright and Similar Rights
+     that applies to Your use of the Licensed Material.
+
+  f. Licensed Material means the artistic or literary work, database,
+     or other material to which the Licensor applied this Public
+     License.
+
+  g. Licensed Rights means the rights granted to You subject to the
+     terms and conditions of this Public License, which are limited to
+     all Copyright and Similar Rights that apply to Your use of the
+     Licensed Material and that the Licensor has authority to license.
+
+  h. Licensor means the individual(s) or entity(ies) granting rights
+     under this Public License.
+
+  i. Share means to provide material to the public by any means or
+     process that requires permission under the Licensed Rights, such
+     as reproduction, public display, public performance, distribution,
+     dissemination, communication, or importation, and to make material
+     available to the public including in ways that members of the
+     public may access the material from a place and at a time
+     individually chosen by them.
+
+  j. Sui Generis Database Rights means rights other than copyright
+     resulting from Directive 96/9/EC of the European Parliament and of
+     the Council of 11 March 1996 on the legal protection of databases,
+     as amended and/or succeeded, as well as other essentially
+     equivalent rights anywhere in the world.
+
+  k. You means the individual or entity exercising the Licensed Rights
+     under this Public License. Your has a corresponding meaning.
+
+
+Section 2 -- Scope.
+
+  a. License grant.
+
+       1. Subject to the terms and conditions of this Public License,
+          the Licensor hereby grants You a worldwide, royalty-free,
+          non-sublicensable, non-exclusive, irrevocable license to
+          exercise the Licensed Rights in the Licensed Material to:
+
+            a. reproduce and Share the Licensed Material, in whole or
+               in part; and
+
+            b. produce, reproduce, and Share Adapted Material.
+
+       2. Exceptions and Limitations. For the avoidance of doubt, where
+          Exceptions and Limitations apply to Your use, this Public
+          License does not apply, and You do not need to comply with
+          its terms and conditions.
+
+       3. Term. The term of this Public License is specified in Section
+          6(a).
+
+       4. Media and formats; technical modifications allowed. The
+          Licensor authorizes You to exercise the Licensed Rights in
+          all media and formats whether now known or hereafter created,
+          and to make technical modifications necessary to do so. The
+          Licensor waives and/or agrees not to assert any right or
+          authority to forbid You from making technical modifications
+          necessary to exercise the Licensed Rights, including
+          technical modifications necessary to circumvent Effective
+          Technological Measures. For purposes of this Public License,
+          simply making modifications authorized by this Section 2(a)
+          (4) never produces Adapted Material.
+
+       5. Downstream recipients.
+
+            a. Offer from the Licensor -- Licensed Material. Every
+               recipient of the Licensed Material automatically
+               receives an offer from the Licensor to exercise the
+               Licensed Rights under the terms and conditions of this
+               Public License.
+
+            b. No downstream restrictions. You may not offer or impose
+               any additional or different terms or conditions on, or
+               apply any Effective Technological Measures to, the
+               Licensed Material if doing so restricts exercise of the
+               Licensed Rights by any recipient of the Licensed
+               Material.
+
+       6. No endorsement. Nothing in this Public License constitutes or
+          may be construed as permission to assert or imply that You
+          are, or that Your use of the Licensed Material is, connected
+          with, or sponsored, endorsed, or granted official status by,
+          the Licensor or others designated to receive attribution as
+          provided in Section 3(a)(1)(A)(i).
+
+  b. Other rights.
+
+       1. Moral rights, such as the right of integrity, are not
+          licensed under this Public License, nor are publicity,
+          privacy, and/or other similar personality rights; however, to
+          the extent possible, the Licensor waives and/or agrees not to
+          assert any such rights held by the Licensor to the limited
+          extent necessary to allow You to exercise the Licensed
+          Rights, but not otherwise.
+
+       2. Patent and trademark rights are not licensed under this
+          Public License.
+
+       3. To the extent possible, the Licensor waives any right to
+          collect royalties from You for the exercise of the Licensed
+          Rights, whether directly or through a collecting society
+          under any voluntary or waivable statutory or compulsory
+          licensing scheme. In all other cases the Licensor expressly
+          reserves any right to collect such royalties.
+
+
+Section 3 -- License Conditions.
+
+Your exercise of the Licensed Rights is expressly made subject to the
+following conditions.
+
+  a. Attribution.
+
+       1. If You Share the Licensed Material (including in modified
+          form), You must:
+
+            a. retain the following if it is supplied by the Licensor
+               with the Licensed Material:
+
+                 i. identification of the creator(s) of the Licensed
+                    Material and any others designated to receive
+                    attribution, in any reasonable manner requested by
+                    the Licensor (including by pseudonym if
+                    designated);
+
+                ii. a copyright notice;
+
+               iii. a notice that refers to this Public License;
+
+                iv. a notice that refers to the disclaimer of
+                    warranties;
+
+                 v. a URI or hyperlink to the Licensed Material to the
+                    extent reasonably practicable;
+
+            b. indicate if You modified the Licensed Material and
+               retain an indication of any previous modifications; and
+
+            c. indicate the Licensed Material is licensed under this
+               Public License, and include the text of, or the URI or
+               hyperlink to, this Public License.
+
+       2. You may satisfy the conditions in Section 3(a)(1) in any
+          reasonable manner based on the medium, means, and context in
+          which You Share the Licensed Material. For example, it may be
+          reasonable to satisfy the conditions by providing a URI or
+          hyperlink to a resource that includes the required
+          information.
+
+       3. If requested by the Licensor, You must remove any of the
+          information required by Section 3(a)(1)(A) to the extent
+          reasonably practicable.
+
+       4. If You Share Adapted Material You produce, the Adapter's
+          License You apply must not prevent recipients of the Adapted
+          Material from complying with this Public License.
+
+
+Section 4 -- Sui Generis Database Rights.
+
+Where the Licensed Rights include Sui Generis Database Rights that
+apply to Your use of the Licensed Material:
+
+  a. for the avoidance of doubt, Section 2(a)(1) grants You the right
+     to extract, reuse, reproduce, and Share all or a substantial
+     portion of the contents of the database;
+
+  b. if You include all or a substantial portion of the database
+     contents in a database in which You have Sui Generis Database
+     Rights, then the database in which You have Sui Generis Database
+     Rights (but not its individual contents) is Adapted Material; and
+
+  c. You must comply with the conditions in Section 3(a) if You Share
+     all or a substantial portion of the contents of the database.
+
+For the avoidance of doubt, this Section 4 supplements and does not
+replace Your obligations under this Public License where the Licensed
+Rights include other Copyright and Similar Rights.
+
+
+Section 5 -- Disclaimer of Warranties and Limitation of Liability.
+
+  a. UNLESS OTHERWISE SEPARATELY UNDERTAKEN BY THE LICENSOR, TO THE
+     EXTENT POSSIBLE, THE LICENSOR OFFERS THE LICENSED MATERIAL AS-IS
+     AND AS-AVAILABLE, AND MAKES NO REPRESENTATIONS OR WARRANTIES OF
+     ANY KIND CONCERNING THE LICENSED MATERIAL, WHETHER EXPRESS,
+     IMPLIED, STATUTORY, OR OTHER. THIS INCLUDES, WITHOUT LIMITATION,
+     WARRANTIES OF TITLE, MERCHANTABILITY, FITNESS FOR A PARTICULAR
+     PURPOSE, NON-INFRINGEMENT, ABSENCE OF LATENT OR OTHER DEFECTS,
+     ACCURACY, OR THE PRESENCE OR ABSENCE OF ERRORS, WHETHER OR NOT
+     KNOWN OR DISCOVERABLE. WHERE DISCLAIMERS OF WARRANTIES ARE NOT
+     ALLOWED IN FULL OR IN PART, THIS DISCLAIMER MAY NOT APPLY TO YOU.
+
+  b. TO THE EXTENT POSSIBLE, IN NO EVENT WILL THE LICENSOR BE LIABLE
+     TO YOU ON ANY LEGAL THEORY (INCLUDING, WITHOUT LIMITATION,
+     NEGLIGENCE) OR OTHERWISE FOR ANY DIRECT, SPECIAL, INDIRECT,
+     INCIDENTAL, CONSEQUENTIAL, PUNITIVE, EXEMPLARY, OR OTHER LOSSES,
+     COSTS, EXPENSES, OR DAMAGES ARISING OUT OF THIS PUBLIC LICENSE OR
+     USE OF THE LICENSED MATERIAL, EVEN IF THE LICENSOR HAS BEEN
+     ADVISED OF THE POSSIBILITY OF SUCH LOSSES, COSTS, EXPENSES, OR
+     DAMAGES. WHERE A LIMITATION OF LIABILITY IS NOT ALLOWED IN FULL OR
+     IN PART, THIS LIMITATION MAY NOT APPLY TO YOU.
+
+  c. The disclaimer of warranties and limitation of liability provided
+     above shall be interpreted in a manner that, to the extent
+     possible, most closely approximates an absolute disclaimer and
+     waiver of all liability.
+
+
+Section 6 -- Term and Termination.
+
+  a. This Public License applies for the term of the Copyright and
+     Similar Rights licensed here. However, if You fail to comply with
+     this Public License, then Your rights under this Public License
+     terminate automatically.
+
+  b. Where Your right to use the Licensed Material has terminated under
+     Section 6(a), it reinstates:
+
+       1. automatically as of the date the violation is cured, provided
+          it is cured within 30 days of Your discovery of the
+          violation; or
+
+       2. upon express reinstatement by the Licensor.
+
+     For the avoidance of doubt, this Section 6(b) does not affect any
+     right the Licensor may have to seek remedies for Your violations
+     of this Public License.
+
+  c. For the avoidance of doubt, the Licensor may also offer the
+     Licensed Material under separate terms or conditions or stop
+     distributing the Licensed Material at any time; however, doing so
+     will not terminate this Public License.
+
+  d. Sections 1, 5, 6, 7, and 8 survive termination of this Public
+     License.
+
+
+Section 7 -- Other Terms and Conditions.
+
+  a. The Licensor shall not be bound by any additional or different
+     terms or conditions communicated by You unless expressly agreed.
+
+  b. Any arrangements, understandings, or agreements regarding the
+     Licensed Material not stated herein are separate from and
+     independent of the terms and conditions of this Public License.
+
+
+Section 8 -- Interpretation.
+
+  a. For the avoidance of doubt, this Public License does not, and
+     shall not be interpreted to, reduce, limit, restrict, or impose
+     conditions on any use of the Licensed Material that could lawfully
+     be made without permission under this Public License.
+
+  b. To the extent possible, if any provision of this Public License is
+     deemed unenforceable, it shall be automatically reformed to the
+     minimum extent necessary to make it enforceable. If the provision
+     cannot be reformed, it shall be severed from this Public License
+     without affecting the enforceability of the remaining terms and
+     conditions.
+
+  c. No term or condition of this Public License will be waived and no
+     failure to comply consented to unless expressly agreed to by the
+     Licensor.
+
+  d. Nothing in this Public License constitutes or may be interpreted
+     as a limitation upon, or waiver of, any privileges and immunities
+     that apply to the Licensor or You, including from the legal
+     processes of any jurisdiction or authority.
+
+
+=======================================================================
+
+Creative Commons is not a party to its public
+licenses. Notwithstanding, Creative Commons may elect to apply one of
+its public licenses to material it publishes and in those instances
+will be considered the “Licensor.” The text of the Creative Commons
+public licenses is dedicated to the public domain under the CC0 Public
+Domain Dedication. Except for the limited purpose of indicating that
+material is shared under a Creative Commons public license or as
+otherwise permitted by the Creative Commons policies published at
+creativecommons.org/policies, Creative Commons does not authorize the
+use of the trademark "Creative Commons" or any other trademark or logo
+of Creative Commons without its prior written consent including,
+without limitation, in connection with any unauthorized modifications
+to any of its public licenses or any other arrangements,
+understandings, or agreements concerning use of licensed material. For
+the avoidance of doubt, this paragraph does not form part of the
+public licenses.
+
+Creative Commons may be contacted at creativecommons.org.

@@ -1,0 +1,76 @@
+cff-version: 1.2.0
+message: >-
+  If you use QTBench, please cite the WTICG/SBSeg 2026 paper below and,
+  when you use QTBench V1-E, the extended version listed in the references.
+  Please also cite the upstream suites whose circuits you use (QASMBench,
+  VeriQBench, RevLib), as listed in LICENSE-DATA.
+type: dataset
+title: "QTBench: Quantum Trojan Benchmark"
+abstract: >-
+  QTBench is a dataset of trojans in quantum circuits, with golden/infected
+  pairs derived from RevLib, QASMBench and VeriQBench circuits. QTBench V1
+  (535 goldens, 5,350 infected) was published at WTICG/SBSeg 2026. QTBench
+  V1-E (484 goldens, 4,840 infected) is the corrected and expanded version
+  from the extended paper. The repository also holds the sensitivity
+  analyses and the textual detectors.
+authors:
+  - given-names: Wildisley José
+    name-particle: de
+    family-names: Souza Filho
+    affiliation: Instituto de Tecnologia e Liderança (Inteli)
+    orcid: "https://orcid.org/0009-0004-4220-6389"
+  - given-names: Bryan Kano
+    family-names: Ferreira
+    affiliation: Instituto de Tecnologia e Liderança (Inteli)
+    orcid: "https://orcid.org/0009-0003-3343-661X"
+  - given-names: Victor Takashi
+    family-names: Hayashi
+    affiliation: Universidade de São Paulo
+    orcid: "https://orcid.org/0000-0001-6672-4296"
+repository-code: "https://github.com/apenas-will/IC-QT-2026"
+url: "https://github.com/apenas-will/IC-QT-2026"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - quantum computing
+  - hardware trojans
+  - quantum circuits
+  - dataset
+  - benchmark
+  - OpenQASM
+preferred-citation:
+  type: conference-paper
+  title: "Dataset e Análise de Sensibilidade de Trojans em Circuitos Quânticos"
+  authors:
+    - given-names: Wildisley José
+      name-particle: de
+      family-names: Souza Filho
+    - given-names: Bryan Kano
+      family-names: Ferreira
+    - given-names: Victor Takashi
+      family-names: Hayashi
+  collection-title: "Workshop de Trabalhos de Iniciação Científica e de Graduação (WTICG)"
+  conference:
+    name: "SBSeg 2026"
+  publisher:
+    name: "Sociedade Brasileira de Computação (SBC)"
+  year: 2026
+  languages:
+    - por
+references:
+  - type: article
+    title: "QTBench: Avaliação e Expansão de Dataset de Trojans em Circuitos Quânticos"
+    authors:
+      - given-names: Wildisley José
+        name-particle: de
+        family-names: Souza Filho
+      - given-names: Bryan Kano
+        family-names: Ferreira
+      - given-names: Victor Takashi
+        family-names: Hayashi
+    journal: "Revista Eletrônica de Iniciação Científica em Computação (REIC)"
+    status: submitted
+    year: 2026
+    languages:
+      - por

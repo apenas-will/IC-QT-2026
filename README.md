@@ -4,10 +4,12 @@ Repositório do **QTBench** (*Quantum Trojan Benchmark*), um dataset de trojans 
 
 ## Versões do dataset
 
-| Versão | Pasta | Conteúdo | Origem |
-|---|---|---|---|
-| QTBench V1 | `results/datasets/dataset_trojan_final/full/` | 535 goldens, 5.350 infectados | artigo do WTICG/SBSeg 2026 (não é alterado) |
-| QTBench V1-E | `results/datasets/dataset_trojan_v1e/full/` | 484 goldens, 4.840 infectados | versão estendida: correção e expansão do V1 |
+| Versão | Pasta | Conteúdo | Origem | Tag |
+|---|---|---|---|---|
+| QTBench V1 | `results/datasets/dataset_trojan_final/full/` | 535 goldens, 5.350 infectados | artigo do WTICG/SBSeg 2026 (não é alterado) | `qtbench-v1` |
+| QTBench V1-E | `results/datasets/dataset_trojan_v1e/full/` | 484 goldens, 4.840 infectados | versão estendida: correção e expansão do V1 | `qtbench-v1-e-r1` |
+
+Os arquivos de dados do V1-E são idênticos nas tags `qtbench-v1-e` e `qtbench-v1-e-r1`; a segunda acrescenta as licenças, o `CITATION.cff` e os manifestos SHA-256. Para fixar uma versão, use a tag e confira os arquivos com o manifesto (seção [Integridade dos arquivos](#integridade-dos-arquivos)).
 
 O V1-E preserva os sorteios do V1 (golden, porta, modo e qubits) e corrige a posição de inserção, o vocabulário do trojan, o agrupamento para validação e a presença de circuitos dinâmicos. Também acrescenta metadados de posição real, grupo lógico e nomes de porta novos. Detalhes em [results/datasets/dataset_trojan_v1e/README.md](results/datasets/dataset_trojan_v1e/README.md).
 
@@ -28,6 +30,9 @@ tests/                          Testes automatizados do gerador
 requirements.txt                Ambiente do V1 (Qiskit 1.x)
 requirements-v1e.txt            Ambiente da versão estendida (Qiskit 2.x)
 script.sh                       Execução em background do gerador do V1
+LICENSE                         Licença do código (MIT)
+LICENSE-DATA                    Licença dos dados (CC BY 4.0) e termos das fontes
+CITATION.cff                    Metadados de citação
 ```
 
 ## QTBench V1
@@ -158,6 +163,44 @@ As saídas ficam em `results/v1_limitations/` e `results/v1_extended/`:
 python -m pytest -q tests/test_trojan_dataset_builder.py
 ```
 
+## Integridade dos arquivos
+
+Cada versão tem um manifesto SHA-256 de todos os arquivos de `full/` (circuitos, metadados e resumos). Os caminhos são relativos à pasta do dataset e estão em ordem byte a byte (`LC_ALL=C`). Os READMEs ficam de fora, porque são documentação e podem mudar sem que os dados mudem.
+
+| Versão | Tag | Manifesto | Arquivos |
+|---|---|---|---|
+| QTBench V1 | `qtbench-v1` | `results/datasets/qtbench-v1.MANIFEST.sha256` | 5.889 |
+| QTBench V1-E | `qtbench-v1-e-r1` | `results/datasets/dataset_trojan_v1e/MANIFEST.sha256` | 5.326 |
+
+O manifesto do V1 fica fora de `dataset_trojan_final/`, que não é alterada. Para conferir, a partir da raiz do repositório:
+
+```bash
+(cd results/datasets/dataset_trojan_v1e && shasum -a 256 -c MANIFEST.sha256)
+(cd results/datasets/dataset_trojan_final && shasum -a 256 -c ../qtbench-v1.MANIFEST.sha256)
+```
+
+`shasum -c` imprime `OK` para cada arquivo que confere e termina com código 0 se todos conferem; com `--quiet`, mostra só as falhas. No Linux, `sha256sum -c` lê o mesmo formato. As releases do GitHub trazem também o SHA-256 de cada zip, que se confere com `shasum -a 256 -c <arquivo>.zip.sha256`.
+
+## Licença
+
+O código (scripts, notebooks e testes) está sob a licença MIT, em [LICENSE](LICENSE). Os datasets QTBench V1 e V1-E e as saídas de análise em `results/` estão sob a licença Creative Commons Atribuição 4.0 Internacional (CC BY 4.0), em [LICENSE-DATA](LICENSE-DATA).
+
+A CC BY 4.0 cobre o que pertence aos autores do QTBench: as inserções dos trojans, os rótulos, os metadados, o pareamento golden/infectado, a seleção e a organização dos datasets e as análises. Os circuitos derivados das fontes continuam sob os termos de cada fonte, que prevalecem quando são mais restritivos.
+
+### Termos das fontes
+
+| Fonte | `source_dataset` | Termos | Condições principais |
+|---|---|---|---|
+| QASMBench | `QASMBench` | licença BSD da Battelle Memorial Institute | uso, modificação e redistribuição permitidos, mantendo o aviso de copyright, as condições e a isenção de garantia; o nome Battelle não pode ser usado sem consentimento |
+| VeriQBench | `other` | MIT | uso, modificação e redistribuição permitidos, mantendo o aviso de copyright e de permissão |
+| RevLib | `revlib` | sem licença aberta; aviso legal do site | cópia apenas para fins privados, científicos e não comerciais, com referência ao copyright; outros usos dependem de consentimento escrito do grupo da Universidade de Bremen |
+
+A origem de cada arquivo está nas colunas `source_dataset` e `source_file_path` dos metadados. Os textos completos das licenças e o trecho citado dos termos do RevLib estão em [LICENSE-DATA](LICENSE-DATA); a tabela detalhada por fonte, com versões, contagens e o que não está claro, está em [data/raw/README.md](data/raw/README.md).
+
+## Como citar
+
+Os metadados de citação estão em [CITATION.cff](CITATION.cff). Cite o artigo do WTICG/SBSeg 2026, "Dataset e Análise de Sensibilidade de Trojans em Circuitos Quânticos", e, ao usar o V1-E, a versão estendida, "QTBench: Avaliação e Expansão de Dataset de Trojans em Circuitos Quânticos" (em submissão à REIC). Cite também as fontes cujos circuitos você usar; as referências estão em [LICENSE-DATA](LICENSE-DATA).
+
 ## English summary
 
 This repository hosts **QTBench** (Quantum Trojan Benchmark), a dataset of trojans in quantum circuits built from RevLib, QASMBench and VeriQBench circuits, together with sensitivity analyses and textual detectors.
@@ -177,3 +220,17 @@ The extended analyses live in `scripts/v1_extended/` and use `requirements-v1e.t
 - paired detection.
 
 Raw input circuits are not versioned; see `data/raw/README.md`.
+
+**License.** The code is under the MIT License (`LICENSE`). The datasets and the analysis outputs are under CC BY 4.0 (`LICENSE-DATA`), which covers the QTBench authors' contributions: trojan insertions, labels, metadata, pairing, selection and arrangement. Circuits derived from the upstream suites remain under their source terms, recorded per file in the `source_dataset` and `source_file_path` metadata columns:
+- QASMBench: BSD-style license, Battelle Memorial Institute;
+- VeriQBench: MIT License;
+- RevLib: no open license; the revlib.org legal notice allows copying for private, scientific and non-commercial purposes with reference to the copyright.
+
+`LICENSE-DATA` reproduces the upstream license texts and quotes the RevLib terms. Citation metadata is in `CITATION.cff`.
+
+**Versions and integrity.** Use the tag `qtbench-v1` for V1 and `qtbench-v1-e-r1` for V1-E; the V1-E data files are identical at `qtbench-v1-e`. Each version has a SHA-256 manifest of every file under `full/`, with paths relative to the dataset folder, in byte order:
+
+```bash
+(cd results/datasets/dataset_trojan_v1e && shasum -a 256 -c MANIFEST.sha256)
+(cd results/datasets/dataset_trojan_final && shasum -a 256 -c ../qtbench-v1.MANIFEST.sha256)
+```
